@@ -31,6 +31,7 @@
                         ['label' => 'Overview', 'route' => 'account.dashboard'],
                         ['label' => 'Profile', 'route' => 'account.profile.edit'],
                         ['label' => 'Bookings', 'route' => 'account.bookings.index'],
+                        ['label' => 'Vehicle Bookings', 'route' => 'account.vehicle-bookings.index'],
                         ['label' => 'Payments', 'route' => 'account.payments.index'],
                         ['label' => 'Inquiries', 'route' => 'account.inquiries.index'],
                         ['label' => 'Wishlist', 'route' => 'account.wishlist.index'],

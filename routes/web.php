@@ -12,6 +12,8 @@ use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\TourController;
+use App\Http\Controllers\VehicleBookingController;
+use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -32,6 +34,13 @@ Route::post('/tours/{tour:slug}/book', [BookingController::class, 'store'])->nam
 
 Route::get('/bookings/{booking:booking_ref}/confirmation', [BookingController::class, 'confirmation'])->name('bookings.confirmation');
 Route::post('/bookings/{booking:booking_ref}/payment', [BookingController::class, 'uploadPayment'])->name('bookings.payment');
+
+Route::get('/vehicles', [VehicleController::class, 'index'])->name('vehicles.index');
+Route::get('/vehicles/{vehicle:slug}', [VehicleController::class, 'show'])->name('vehicles.show');
+Route::post('/vehicles/{vehicle:slug}/book', [VehicleBookingController::class, 'store'])->name('vehicles.book');
+
+Route::get('/vehicle-bookings/{vehicleBooking:booking_ref}/confirmation', [VehicleBookingController::class, 'confirmation'])->name('vehicle-bookings.confirmation');
+Route::post('/vehicle-bookings/{vehicleBooking:booking_ref}/payment', [VehicleBookingController::class, 'uploadPayment'])->name('vehicle-bookings.payment');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');

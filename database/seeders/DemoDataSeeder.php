@@ -8,6 +8,8 @@ use App\Models\DifficultyLevel;
 use App\Models\FaqCategory;
 use App\Models\Guide;
 use App\Models\Tour;
+use App\Models\Vehicle;
+use App\Models\VehicleType;
 use Illuminate\Database\Seeder;
 
 class DemoDataSeeder extends Seeder
@@ -141,6 +143,36 @@ class DemoDataSeeder extends Seeder
                 ['tier_type' => 'child', 'min_pax' => null, 'max_pax' => null, 'price_per_person' => 900],
                 ['tier_type' => 'private', 'min_pax' => 1, 'max_pax' => 1, 'price_per_person' => 2200],
             ]);
+        }
+
+        $vehicleTypes = collect(['Sedan', 'SUV', 'Van', 'Bus'])
+            ->mapWithKeys(fn ($name, $i) => [$name => VehicleType::firstOrCreate(
+                ['slug' => str($name)->slug()],
+                ['name' => $name, 'sort_order' => $i, 'status' => true]
+            )]);
+
+        $vehicles = [
+            ['name' => 'Toyota Corolla', 'type' => 'Sedan', 'capacity' => 4, 'transmission' => 'automatic', 'price_per_day' => 45, 'short_description' => 'Comfortable sedan, ideal for city transfers and small groups.'],
+            ['name' => 'Toyota Land Cruiser', 'type' => 'SUV', 'capacity' => 6, 'transmission' => 'automatic', 'price_per_day' => 90, 'short_description' => 'Rugged 4x4 built for mountain roads and airport pickups.'],
+            ['name' => 'Hiace Van', 'type' => 'Van', 'capacity' => 12, 'transmission' => 'manual', 'price_per_day' => 120, 'short_description' => 'Spacious van for group tours and family trips.'],
+            ['name' => 'Tourist Coach Bus', 'type' => 'Bus', 'capacity' => 30, 'transmission' => 'manual', 'price_per_day' => 220, 'short_description' => 'Large coach for group tours and corporate outings.'],
+        ];
+
+        foreach ($vehicles as $data) {
+            $vehicle = Vehicle::firstOrCreate(
+                ['slug' => str($data['name'])->slug()],
+                [
+                    'vehicle_type_id' => $vehicleTypes[$data['type']]->id,
+                    'destination_id' => $destinations['Nepal']->id,
+                    'name' => $data['name'],
+                    'short_description' => $data['short_description'],
+                    'capacity' => $data['capacity'],
+                    'transmission' => $data['transmission'],
+                    'price_per_day' => $data['price_per_day'],
+                    'is_featured' => $data['type'] === 'SUV',
+                    'status' => true,
+                ]
+            );
         }
 
         $faqCategories = collect(['Booking', 'Payment', 'Visa & Permits', 'Trekking Gear'])->mapWithKeys(

@@ -21,9 +21,12 @@ return [
         ['label' => 'Tours', 'route' => 'admin.tours.index', 'permission' => 'manage tours'],
         ['label' => 'Guides', 'route' => 'admin.guides.index', 'permission' => 'manage guides'],
         ['label' => 'Coupons', 'route' => 'admin.coupons.index', 'permission' => 'manage coupons'],
+        ['label' => 'Vehicle Types', 'route' => 'admin.vehicle-types.index', 'permission' => 'manage vehicles'],
+        ['label' => 'Vehicles', 'route' => 'admin.vehicles.index', 'permission' => 'manage vehicles'],
     ],
     'Sales' => [
         ['label' => 'Bookings', 'route' => 'admin.bookings.index', 'permission' => 'manage bookings'],
+        ['label' => 'Vehicle Bookings', 'route' => 'admin.vehicle-bookings.index', 'permission' => 'manage vehicles'],
         ['label' => 'Inquiries', 'route' => 'admin.inquiries.index', 'permission' => 'manage inquiries'],
         ['label' => 'Reviews', 'route' => 'admin.reviews.index', 'permission' => 'manage reviews'],
         [

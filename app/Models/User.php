@@ -61,6 +61,11 @@ class User extends Authenticatable
         return $this->hasMany(Booking::class);
     }
 
+    public function vehicleBookings(): HasMany
+    {
+        return $this->hasMany(VehicleBooking::class);
+    }
+
     public function wishlists(): HasMany
     {
         return $this->hasMany(Wishlist::class);

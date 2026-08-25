@@ -114,13 +114,11 @@
                     @endif
                 </div>
                 <span class="px-3 py-2 text-sm font-medium text-gray-400 cursor-not-allowed" title="Coming in phase 2">Hotel</span>
-                <span class="px-3 py-2 text-sm font-medium text-gray-400 cursor-not-allowed" title="Coming in phase 2">Vehicle</span>
-                <a href="{{ route('guides.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Guides</a>
+                <a href="{{ route('vehicles.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Vehicle</a> 
                 <a href="{{ route('pages.about') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">About</a>
                 <a href="{{ route('pages.contact') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Contact</a>
                 <a href="{{ route('blog.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Blog</a>
-                <a href="{{ route('gallery.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Gallery</a>
-                <a href="{{ route('faq.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">FAQ</a>
+                <a href="{{ route('gallery.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Gallery</a> 
                 <a href="https://cafe.naver.com/jvillnepal" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Naver Cafe</a>
             </nav>
 
@@ -231,7 +229,7 @@
                 @endif
             </div>
             <span class="block px-3 py-2 text-sm font-medium text-gray-400">Hotel <span class="text-xs">(coming soon)</span></span>
-            <span class="block px-3 py-2 text-sm font-medium text-gray-400">Vehicle <span class="text-xs">(coming soon)</span></span>
+            <a href="{{ route('vehicles.index') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Vehicle</a>
             <a href="{{ route('guides.index') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Guides</a>
             <a href="{{ route('pages.about') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">About</a>
             <a href="{{ route('pages.contact') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Contact</a>

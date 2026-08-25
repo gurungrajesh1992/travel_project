@@ -21,7 +21,7 @@ class RoleSeeder extends Seeder
         'manage tours', 'manage coupons', 'manage guides', 'manage customers',
         'manage inquiries', 'manage reviews', 'manage bookings', 'view reports',
         'manage roles', 'manage blogs', 'manage pages', 'manage gallery',
-        'manage faqs', 'manage settings', 'manage newsletter',
+        'manage faqs', 'manage settings', 'manage newsletter', 'manage vehicles',
     ];
 
     public function run(): void
@@ -37,6 +37,7 @@ class RoleSeeder extends Seeder
         $staff->syncPermissions([
             'manage tours', 'manage coupons', 'manage guides',
             'manage inquiries', 'manage reviews', 'manage bookings', 'view reports',
+            'manage vehicles',
         ]);
 
         Role::firstOrCreate(['name' => 'customer', 'guard_name' => 'web']);

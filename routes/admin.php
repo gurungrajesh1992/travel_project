@@ -28,6 +28,9 @@ use App\Http\Controllers\Admin\TourController;
 use App\Http\Controllers\Admin\TourItineraryController;
 use App\Http\Controllers\Admin\TourMediaController;
 use App\Http\Controllers\Admin\TourPricingController;
+use App\Http\Controllers\Admin\VehicleBookingController;
+use App\Http\Controllers\Admin\VehicleController;
+use App\Http\Controllers\Admin\VehicleTypeController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +45,13 @@ Route::middleware(['auth', 'role:admin|staff'])->group(function () {
     Route::resource('tours', TourController::class);
     Route::resource('coupons', CouponController::class)->except('show');
     Route::resource('guides', GuideController::class)->except('show');
+    Route::resource('vehicle-types', VehicleTypeController::class)->except('show');
+    Route::resource('vehicles', VehicleController::class)->except('show');
+
+    Route::prefix('vehicles/{vehicle}')->name('vehicles.')->group(function () {
+        Route::post('images', [VehicleController::class, 'storeImages'])->name('images.store');
+        Route::delete('images/{image}', [VehicleController::class, 'destroyImage'])->name('images.destroy');
+    });
 
     Route::prefix('customers')->name('customers.')->group(function () {
         Route::get('/', [CustomerController::class, 'index'])->name('index');
@@ -56,6 +66,13 @@ Route::middleware(['auth', 'role:admin|staff'])->group(function () {
         Route::patch('{booking}/status', [BookingController::class, 'updateStatus'])->name('status');
         Route::patch('{booking}/guide', [BookingController::class, 'assignGuide'])->name('guide');
         Route::patch('payments/{payment}', [BookingController::class, 'updatePayment'])->name('payments.update');
+    });
+
+    Route::prefix('vehicle-bookings')->name('vehicle-bookings.')->group(function () {
+        Route::get('/', [VehicleBookingController::class, 'index'])->name('index');
+        Route::get('{vehicleBooking}', [VehicleBookingController::class, 'show'])->name('show');
+        Route::patch('{vehicleBooking}/status', [VehicleBookingController::class, 'updateStatus'])->name('status');
+        Route::patch('payments/{payment}', [VehicleBookingController::class, 'updatePayment'])->name('payments.update');
     });
 
     Route::prefix('inquiries')->name('inquiries.')->group(function () {
