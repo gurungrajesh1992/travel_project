@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
@@ -19,6 +20,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->name('newsletter.subscribe');
+
+Route::get('/trekking', [CategoryController::class, 'index'])->name('categories.index');
 
 Route::get('/multi-country', [DestinationController::class, 'multiCountry'])->name('destinations.multi-country');
 Route::get('/destinations/{destination:slug}/{category:slug}', [DestinationController::class, 'category'])
