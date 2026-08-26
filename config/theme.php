@@ -30,6 +30,11 @@ return [
             'secondary_content' => '#ffffff',
             'accent' => '#f59e0b',
             'accent_content' => '#1f2937',
+            'explore_trek_bg' => '#ffffff',
+            'explore_tours_bg' => '#f9fafb',
+            'latest_reviews_bg' => '#ffffff',
+            'latest_vehicles_bg' => '#f9fafb',
+            'latest_blog_bg' => '#ffffff',
         ],
         'customer' => [
             'primary' => '#0d9488',

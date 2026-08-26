@@ -5,7 +5,7 @@
         <section class="relative text-white overflow-hidden"
                  x-data="{ active: 0, count: {{ $banners->count() }} }"
                  x-init="{{ $banners->count() > 1 ? 'setInterval(() => { active = (active + 1) % count }, 6000)' : '' }}">
-            <div class="relative h-[60vh] min-h-[420px] max-h-[720px]">
+            <div class="relative h-[70vh] sm:h-[80vh] lg:h-[88vh] min-h-[420px] max-h-[880px]">
                 @foreach ($banners as $index => $banner)
                     <div x-show="active === {{ $index }}" x-cloak
                          x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
@@ -55,40 +55,46 @@
     @endif
 
     @if ($trekCategories->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <h2 class="text-xl font-semibold text-gray-900 mb-6">Explore Trek</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                @foreach ($trekCategories as $category)
-                    <a href="{{ route('tours.index', ['category' => $category->slug]) }}" class="group relative overflow-hidden rounded-lg border border-gray-200 text-center hover:border-primary transition">
-                        @if ($category->image)
-                            <img src="{{ \Illuminate\Support\Facades\Storage::url($category->image) }}" alt="{{ $category->name }}"
-                                 class="absolute inset-0 h-full w-full object-cover">
-                            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></div>
-                            <p class="relative z-10 flex items-center justify-center h-32 p-6 font-semibold text-white">{{ $category->name }}</p>
-                        @else
-                            <p class="flex items-center justify-center h-32 p-6 font-semibold group-hover:text-primary transition">{{ $category->name }}</p>
-                        @endif
-                    </a>
-                @endforeach
+        <section class="w-full py-12 bg-[var(--tt-explore-trek-bg)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">Explore Trek</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach ($trekCategories as $category)
+                        <x-website.category-box :category="$category" />
+                    @endforeach
+                </div>
+
+                @if ($trekCategoriesHasMore)
+                    <div class="mt-8 text-center">
+                        <x-ui.button as="a" href="{{ route('categories.index') }}" variant="secondary">Show More</x-ui.button>
+                    </div>
+                @endif
             </div>
         </section>
     @endif
 
     @if ($featuredTours->isNotEmpty())
-        <section class="bg-gray-50 py-12">
+        <section class="w-full py-12 bg-[var(--tt-explore-tours-bg)]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h2 class="text-xl font-semibold text-gray-900 mb-6">Explore Our Tours</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach ($featuredTours as $tour)
                         <x-website.tour-card :tour="$tour" />
                     @endforeach
                 </div>
+
+                @if ($featuredToursHasMore)
+                    <div class="mt-8 text-center">
+                        <x-ui.button as="a" href="{{ route('tours.index', ['category' => 'tour']) }}" variant="secondary">View More</x-ui.button>
+                    </div>
+                @endif
             </div>
         </section>
     @endif
 
     @if ($latestReviews->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <section class="w-full py-12 bg-[var(--tt-latest-reviews-bg)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-xl font-semibold text-gray-900 mb-6 uppercase tracking-wide">Latest Trip Review</h2>
 
             <div x-data="{
@@ -154,19 +160,47 @@
                     </button>
                 @endif
             </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($latestVehicles->isNotEmpty())
+        <section class="w-full py-12 bg-[var(--tt-latest-vehicles-bg)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">Explore our latest Vehicle rentals</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach ($latestVehicles as $vehicle)
+                        <x-website.vehicle-card :vehicle="$vehicle" />
+                    @endforeach
+                </div>
+
+                @if ($latestVehiclesHasMore)
+                    <div class="mt-8 text-center">
+                        <x-ui.button as="a" href="{{ route('vehicles.index') }}" variant="secondary">View More</x-ui.button>
+                    </div>
+                @endif
+            </div>
         </section>
     @endif
 
     @if ($latestPosts->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <h2 class="text-xl font-semibold text-gray-900 mb-6">From the Blog</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                @foreach ($latestPosts as $post)
-                    <a href="{{ route('blog.show', $post) }}" class="block bg-white rounded-lg border border-gray-200 p-5 hover:shadow-md transition">
-                        <p class="font-semibold text-gray-900">{{ $post->title }}</p>
-                        <p class="text-sm text-gray-500 mt-2">{{ $post->excerpt }}</p>
-                    </a>
-                @endforeach
+        <section class="w-full py-12 bg-[var(--tt-latest-blog-bg)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">From the Blog</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    @foreach ($latestPosts as $post)
+                        <a href="{{ route('blog.show', $post) }}" class="block bg-white rounded-lg border border-gray-200 p-5 hover:shadow-md transition">
+                            <p class="font-semibold text-gray-900">{{ $post->title }}</p>
+                            <p class="text-sm text-gray-500 mt-2">{{ $post->excerpt }}</p>
+                        </a>
+                    @endforeach
+                </div>
+
+                @if ($latestPostsHasMore)
+                    <div class="mt-8 text-center">
+                        <x-ui.button as="a" href="{{ route('blog.index') }}" variant="secondary">View More</x-ui.button>
+                    </div>
+                @endif
             </div>
         </section>
     @endif

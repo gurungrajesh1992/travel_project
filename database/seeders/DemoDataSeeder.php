@@ -33,9 +33,12 @@ class DemoDataSeeder extends Seeder
             )]);
 
         // A couple of sub-categories under Trekking, per the requirement doc's example.
-        collect(['Everest Trek', 'Annapurna Trek'])->each(fn ($name) => Category::firstOrCreate(
+        collect([
+            'Everest Trek' => 'Trek through Sherpa villages and high alpine passes to the foot of the world\'s highest mountain, with sweeping views of Everest, Lhotse, and Nuptse along the way.',
+            'Annapurna Trek' => 'Circle the Annapurna massif through rhododendron forests, terraced farmland, and high mountain passes with some of the most varied scenery in the Himalayas.',
+        ])->each(fn ($description, $name) => Category::firstOrCreate(
             ['slug' => str($name)->slug()],
-            ['name' => $name, 'parent_id' => $categories['Trekking']->id, 'status' => true]
+            ['name' => $name, 'description' => $description, 'parent_id' => $categories['Trekking']->id, 'status' => true]
         ));
 
         $difficulties = collect(['Easy', 'Moderate', 'Challenging', 'Strenuous'])

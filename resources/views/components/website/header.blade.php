@@ -27,6 +27,12 @@
 
     $navDestinations = $nav['destinations'];
     $multiCountryCombos = $nav['multiCountry'];
+
+    $navItem = 'px-3 py-2 text-sm font-medium uppercase tracking-wide text-primary-content/90 hover:text-primary-content hover:bg-white/10 rounded-md transition';
+    $navItemDisabled = 'px-3 py-2 text-sm font-medium uppercase tracking-wide text-primary-content/40 cursor-not-allowed';
+    $dropdownItem = 'flex items-center justify-between px-4 py-2 text-sm uppercase tracking-wide text-primary-content/90 hover:bg-white/10 hover:text-primary-content';
+    $mobileNavItem = 'block px-3 py-2 text-sm font-medium uppercase tracking-wide text-primary-content/90 hover:text-primary-content';
+    $mobileToggleItem = 'w-full flex items-center justify-between px-3 py-2 text-sm font-medium uppercase tracking-wide text-primary-content/90 hover:text-primary-content';
 @endphp
 
 <div class="bg-white border-b border-gray-100">
@@ -55,38 +61,38 @@
     </div>
 </div>
 
-<header class="sticky top-0 z-50 bg-white border-b border-gray-200" x-data="{ mobileOpen: false }"
+<header class="sticky top-0 z-50 bg-primary border-b border-white/10" x-data="{ mobileOpen: false }"
         x-effect="document.body.classList.toggle('overflow-hidden', mobileOpen)">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-14">
             <nav class="hidden lg:flex items-center gap-1" x-data="{ open: null }">
-                <a href="{{ route('home') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Home</a>
+                <a href="{{ route('home') }}" class="{{ $navItem }}">Home</a>
 
                 @foreach ($navDestinations as $destination)
                     <div class="relative" @mouseenter="open = {{ $destination['id'] }}" @mouseleave="open = null">
-                        <a href="{{ route('destinations.show', $destination['slug']) }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">
+                        <a href="{{ route('destinations.show', $destination['slug']) }}" class="{{ $navItem }}">
                             {{ $destination['name'] }}
                         </a>
                         @if (! empty($destination['categories']))
                             <div x-show="open === {{ $destination['id'] }}" x-cloak
-                                 class="absolute left-0 top-full w-60 bg-white border border-gray-200 rounded-md shadow-lg py-1 z-40">
+                                 class="absolute left-0 top-full w-60 bg-primary border border-white/10 rounded-md shadow-lg py-1 z-40">
                                 @foreach ($destination['categories'] as $category)
                                     <div class="relative group">
                                         <a href="{{ route('destinations.category', [$destination['slug'], $category['slug']]) }}"
-                                           class="flex items-center justify-between px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary">
+                                           class="{{ $dropdownItem }}">
                                             {{ $category['name'] }}
                                             @if (! empty($category['children']))
-                                                <svg class="h-3 w-3 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                                <svg class="h-3 w-3 text-primary-content/50 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                                 </svg>
                                             @endif
                                         </a>
 
                                         @if (! empty($category['children']))
-                                            <div class="hidden group-hover:block absolute left-full top-0 w-56 bg-white border border-gray-200 rounded-md shadow-lg py-1">
+                                            <div class="hidden group-hover:block absolute left-full top-0 w-56 bg-primary border border-white/10 rounded-md shadow-lg py-1">
                                                 @foreach ($category['children'] as $child)
                                                     <a href="{{ route('destinations.category', [$destination['slug'], $child['slug']]) }}"
-                                                       class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary">
+                                                       class="{{ $dropdownItem }}">
                                                         {{ $child['name'] }}
                                                     </a>
                                                 @endforeach
@@ -100,26 +106,26 @@
                 @endforeach
 
                 <div class="relative" @mouseenter="open = 'multi-country'" @mouseleave="open = null">
-                    <a href="{{ route('destinations.multi-country') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Multi-Country</a>
+                    <a href="{{ route('destinations.multi-country') }}" class="{{ $navItem }}">Multi-Country</a>
                     @if (! empty($multiCountryCombos))
                         <div x-show="open === 'multi-country'" x-cloak
-                             class="absolute left-0 top-full w-56 bg-white border border-gray-200 rounded-md shadow-lg py-1 z-40">
+                             class="absolute left-0 top-full w-56 bg-primary border border-white/10 rounded-md shadow-lg py-1 z-40">
                             @foreach ($multiCountryCombos as $combo)
                                 <a href="{{ route('destinations.multi-country', ['destinations' => $combo['slugs']]) }}"
-                                   class="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-primary">
+                                   class="{{ $dropdownItem }}">
                                     {{ $combo['label'] }}
                                 </a>
                             @endforeach
                         </div>
                     @endif
                 </div>
-                <span class="px-3 py-2 text-sm font-medium text-gray-400 cursor-not-allowed" title="Coming in phase 2">Hotel</span>
-                <a href="{{ route('vehicles.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Vehicle</a> 
-                <a href="{{ route('pages.about') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">About</a>
-                <a href="{{ route('pages.contact') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Contact</a>
-                <a href="{{ route('blog.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Blog</a>
-                <a href="{{ route('gallery.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Gallery</a> 
-                <a href="https://cafe.naver.com/jvillnepal" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">Naver Cafe</a>
+                <span class="{{ $navItemDisabled }}" title="Coming in phase 2">Hotel</span>
+                <a href="{{ route('vehicles.index') }}" class="{{ $navItem }}">Vehicle</a>
+                <a href="{{ route('pages.about') }}" class="{{ $navItem }}">About</a>
+                <a href="{{ route('pages.contact') }}" class="{{ $navItem }}">Contact</a>
+                <a href="{{ route('blog.index') }}" class="{{ $navItem }}">Blog</a>
+                <a href="{{ route('gallery.index') }}" class="{{ $navItem }}">Gallery</a>
+                <a href="https://cafe.naver.com/jvillnepal" target="_blank" rel="noopener noreferrer" class="{{ $navItem }}">Naver Cafe</a>
             </nav>
 
             <div class="flex items-center gap-2 ml-auto">
@@ -128,7 +134,7 @@
                         $accountUrl = auth()->user()->hasAnyRole(['admin', 'staff']) ? route('admin.dashboard') : route('account.dashboard');
                     @endphp
                     <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-                        <button class="flex items-center justify-center h-9 w-9 rounded-full bg-gray-100 text-gray-600 hover:text-primary hover:bg-primary/10">
+                        <button class="flex items-center justify-center h-9 w-9 rounded-full bg-white/15 text-primary-content hover:bg-white/25">
                             <span class="sr-only">Account</span>
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -152,10 +158,10 @@
                         </div>
                     </div>
                 @else
-                    <a href="{{ route('login') }}" class="text-sm font-medium text-gray-700 hover:text-primary">Login</a>
+                    <a href="{{ route('login') }}" class="text-sm font-medium uppercase tracking-wide text-primary-content/90 hover:text-primary-content">Login</a>
                 @endauth
 
-                <button @click="mobileOpen = ! mobileOpen" class="lg:hidden flex items-center justify-center h-9 w-9 rounded-md text-gray-600 hover:text-primary hover:bg-gray-100">
+                <button @click="mobileOpen = ! mobileOpen" class="lg:hidden flex items-center justify-center h-9 w-9 rounded-md text-primary-content hover:bg-white/10">
                     <span class="sr-only">Toggle menu</span>
                     <svg x-show="! mobileOpen" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -169,34 +175,34 @@
     </div>
 
     <nav x-show="mobileOpen" x-cloak x-data="{ openDestination: null, openCategory: null, openMultiCountry: false }"
-         class="lg:hidden absolute inset-x-0 top-full h-screen z-40 bg-white overflow-y-auto px-4 pb-6 pt-3 border-t border-gray-100">
-        <a href="{{ route('home') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Home</a>
+         class="lg:hidden absolute inset-x-0 top-full h-screen z-40 bg-primary overflow-y-auto px-4 pb-6 pt-3 border-t border-white/10">
+        <a href="{{ route('home') }}" class="{{ $mobileNavItem }}" @click="mobileOpen = false">Home</a>
 
             @foreach ($navDestinations as $destination)
                 <div>
                     <button @click="openDestination = openDestination === {{ $destination['id'] }} ? null : {{ $destination['id'] }}"
-                            class="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">
+                            class="{{ $mobileToggleItem }}">
                         <a href="{{ route('destinations.show', $destination['slug']) }}" @click.stop="mobileOpen = false">{{ $destination['name'] }}</a>
                         @if (! empty($destination['categories']))
                             <span x-text="openDestination === {{ $destination['id'] }} ? '−' : '+'"></span>
                         @endif
                     </button>
                     @if (! empty($destination['categories']))
-                        <div x-show="openDestination === {{ $destination['id'] }}" x-cloak class="pl-6 space-y-1">
+                        <div x-show="openDestination === {{ $destination['id'] }}" x-cloak class="ml-3 mt-1 mb-1 space-y-1 bg-black/10 rounded-md p-2">
                             @foreach ($destination['categories'] as $category)
                                 <div>
                                     <button @click="openCategory = openCategory === {{ $category['id'] }} ? null : {{ $category['id'] }}"
-                                            class="w-full flex items-center justify-between px-3 py-1.5 text-sm text-gray-600 hover:text-primary">
+                                            class="w-full flex items-center justify-between px-2 py-1.5 text-sm text-primary-content/80 hover:text-primary-content">
                                         <a href="{{ route('destinations.category', [$destination['slug'], $category['slug']]) }}" @click.stop="mobileOpen = false">{{ $category['name'] }}</a>
                                         @if (! empty($category['children']))
                                             <span x-text="openCategory === {{ $category['id'] }} ? '−' : '+'"></span>
                                         @endif
                                     </button>
                                     @if (! empty($category['children']))
-                                        <div x-show="openCategory === {{ $category['id'] }}" x-cloak class="pl-4 space-y-1">
+                                        <div x-show="openCategory === {{ $category['id'] }}" x-cloak class="ml-3 mt-1 space-y-1 bg-black/10 rounded-md p-2">
                                             @foreach ($category['children'] as $child)
                                                 <a href="{{ route('destinations.category', [$destination['slug'], $child['slug']]) }}"
-                                                   class="block px-3 py-1 text-sm text-gray-500 hover:text-primary" @click="mobileOpen = false">
+                                                   class="block px-2 py-1 text-sm text-primary-content/70 hover:text-primary-content" @click="mobileOpen = false">
                                                     {{ $child['name'] }}
                                                 </a>
                                             @endforeach
@@ -211,31 +217,29 @@
 
             <div>
                 <button @click="openMultiCountry = ! openMultiCountry"
-                        class="w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary">
+                        class="{{ $mobileToggleItem }}">
                     <a href="{{ route('destinations.multi-country') }}" @click.stop="mobileOpen = false">Multi-Country</a>
                     @if (! empty($multiCountryCombos))
                         <span x-text="openMultiCountry ? '−' : '+'"></span>
                     @endif
                 </button>
                 @if (! empty($multiCountryCombos))
-                    <div x-show="openMultiCountry" x-cloak class="pl-6 space-y-1">
+                    <div x-show="openMultiCountry" x-cloak class="ml-3 mt-1 mb-1 space-y-1 bg-black/10 rounded-md p-2">
                         @foreach ($multiCountryCombos as $combo)
                             <a href="{{ route('destinations.multi-country', ['destinations' => $combo['slugs']]) }}"
-                               class="block px-3 py-1.5 text-sm text-gray-600 hover:text-primary" @click="mobileOpen = false">
+                               class="block px-2 py-1.5 text-sm text-primary-content/80 hover:text-primary-content" @click="mobileOpen = false">
                                 {{ $combo['label'] }}
                             </a>
                         @endforeach
                     </div>
                 @endif
             </div>
-            <span class="block px-3 py-2 text-sm font-medium text-gray-400">Hotel <span class="text-xs">(coming soon)</span></span>
-            <a href="{{ route('vehicles.index') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Vehicle</a>
-            <a href="{{ route('guides.index') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Guides</a>
-            <a href="{{ route('pages.about') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">About</a>
-            <a href="{{ route('pages.contact') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Contact</a>
-            <a href="{{ route('blog.index') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Blog</a>
-            <a href="{{ route('gallery.index') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Gallery</a>
-            <a href="{{ route('faq.index') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">FAQ</a>
-            <a href="https://cafe.naver.com/jvillnepal" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary" @click="mobileOpen = false">Naver Cafe</a>
+            <span class="block px-3 py-2 text-sm font-medium uppercase tracking-wide text-primary-content/40">Hotel <span class="text-xs">(coming soon)</span></span>
+            <a href="{{ route('vehicles.index') }}" class="{{ $mobileNavItem }}" @click="mobileOpen = false">Vehicle</a>
+            <a href="{{ route('pages.about') }}" class="{{ $mobileNavItem }}" @click="mobileOpen = false">About</a>
+            <a href="{{ route('pages.contact') }}" class="{{ $mobileNavItem }}" @click="mobileOpen = false">Contact</a>
+            <a href="{{ route('blog.index') }}" class="{{ $mobileNavItem }}" @click="mobileOpen = false">Blog</a>
+            <a href="{{ route('gallery.index') }}" class="{{ $mobileNavItem }}" @click="mobileOpen = false">Gallery</a>
+            <a href="https://cafe.naver.com/jvillnepal" target="_blank" rel="noopener noreferrer" class="{{ $mobileNavItem }}" @click="mobileOpen = false">Naver Cafe</a>
     </nav>
 </header>

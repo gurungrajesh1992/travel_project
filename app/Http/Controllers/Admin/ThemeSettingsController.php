@@ -20,17 +20,18 @@ class ThemeSettingsController extends Controller
 
     public function update(Request $request, ThemeService $theme): RedirectResponse
     {
-        $panels = config('theme.panels');
-        $keys = collect(array_keys(config('theme.defaults.'.$panels[0])))
-            ->reject(fn ($key) => str_ends_with($key, '_content'))
-            ->all();
+        $rules = [];
 
-        $data = $request->validate(
-            collect($panels)
-                ->crossJoin($keys)
-                ->mapWithKeys(fn ($pair) => ["{$pair[0]}.{$pair[1]}" => ['required', 'string', 'max:20']])
-                ->all()
-        );
+        foreach (config('theme.panels') as $panel) {
+            $keys = collect(array_keys(config("theme.defaults.{$panel}")))
+                ->reject(fn ($key) => str_ends_with($key, '_content'));
+
+            foreach ($keys as $key) {
+                $rules["{$panel}.{$key}"] = ['required', 'string', 'max:20'];
+            }
+        }
+
+        $data = $request->validate($rules);
 
         foreach ($data as $panel => $colors) {
             foreach ($colors as $key => $value) {
