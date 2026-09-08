@@ -24,19 +24,22 @@
                     <p class="text-sm text-gray-500">No highlights yet.</p>
                 @endforelse
             </ul>
-            <form method="POST" action="{{ route('admin.tours.highlights.store', $tour) }}" x-data="{ rows: [''] }" class="space-y-2">
+            <form method="POST" action="{{ route('admin.tours.highlights.store', $tour) }}" x-data="{ rows: [{ en: '', ko: '' }] }" class="space-y-2">
                 @csrf
                 <template x-for="(row, i) in rows" :key="i">
                     <div class="flex gap-2">
-                        <input type="text" :name="`highlight_text[${i}]`" x-model="rows[i]"
-                               placeholder="e.g. Sunrise views from Kala Patthar"
+                        <input type="text" :name="`highlight_text[${i}][en]`" x-model="row.en"
+                               placeholder="e.g. Sunrise views from Kala Patthar (English)"
+                               class="flex-1 rounded-md border-gray-300 shadow-sm text-sm focus:border-primary focus:ring-primary">
+                        <input type="text" :name="`highlight_text[${i}][ko]`" x-model="row.ko"
+                               placeholder="한국어 (optional)"
                                class="flex-1 rounded-md border-gray-300 shadow-sm text-sm focus:border-primary focus:ring-primary">
                         <button type="button" @click="rows.splice(i, 1)" x-show="rows.length > 1"
                                 class="text-red-500 hover:text-red-700 px-2">&times;</button>
                     </div>
                 </template>
                 <div class="flex items-center gap-3">
-                    <button type="button" @click="rows.push('')" class="text-sm text-primary hover:underline">+ Add another row</button>
+                    <button type="button" @click="rows.push({ en: '', ko: '' })" class="text-sm text-primary hover:underline">+ Add another row</button>
                     <x-ui.button size="sm">Save Highlights</x-ui.button>
                 </div>
             </form>
@@ -83,14 +86,16 @@
             </div>
 
             <form method="POST" action="{{ route('admin.tours.itineraries.store', $tour) }}"
-                  x-data="{ rows: [{ day_number: '', area: '', transportation: '', time: '', detail_itinerary: '' }] }" class="space-y-3">
+                  x-data="{ rows: [{ day_number: '', area_en: '', area_ko: '', transportation: '', time: '', detail_en: '', detail_ko: '' }] }" class="space-y-3">
                 @csrf
                 <template x-for="(row, i) in rows" :key="i">
                     <div class="border border-gray-100 rounded-md p-3 space-y-2">
                         <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
                             <input type="number" :name="`day_number[${i}]`" x-model="row.day_number" placeholder="Day #"
                                    class="rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
-                            <input type="text" :name="`area[${i}]`" x-model="row.area" placeholder="Area"
+                            <input type="text" :name="`area[${i}][en]`" x-model="row.area_en" placeholder="Area (English)"
+                                   class="sm:col-span-2 rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
+                            <input type="text" :name="`area[${i}][ko]`" x-model="row.area_ko" placeholder="지역 (optional)"
                                    class="sm:col-span-2 rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
                             <input type="text" :name="`transportation[${i}]`" x-model="row.transportation" placeholder="Transportation"
                                    class="rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
@@ -99,12 +104,14 @@
                             <button type="button" @click="rows.splice(i, 1)" x-show="rows.length > 1"
                                     class="text-red-500 hover:text-red-700 text-sm">&times; Remove row</button>
                         </div>
-                        <textarea :name="`detail_itinerary[${i}]`" x-model="row.detail_itinerary" placeholder="Detail Itinerary"
+                        <textarea :name="`detail_itinerary[${i}][en]`" x-model="row.detail_en" placeholder="Detail Itinerary (English)"
+                                  class="w-full rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary" rows="2"></textarea>
+                        <textarea :name="`detail_itinerary[${i}][ko]`" x-model="row.detail_ko" placeholder="상세 일정 (optional)"
                                   class="w-full rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary" rows="2"></textarea>
                     </div>
                 </template>
                 <div class="flex items-center gap-3">
-                    <button type="button" @click="rows.push({ day_number: '', area: '', transportation: '', time: '', detail_itinerary: '' })"
+                    <button type="button" @click="rows.push({ day_number: '', area_en: '', area_ko: '', transportation: '', time: '', detail_en: '', detail_ko: '' })"
                             class="text-sm text-primary hover:underline">+ Add another day</button>
                     <x-ui.button size="sm">Save Days</x-ui.button>
                 </div>
@@ -129,19 +136,21 @@
                                 <li class="text-sm text-gray-400">None yet.</li>
                             @endforelse
                         </ul>
-                        <form method="POST" action="{{ route('admin.tours.cost-details.store', $tour) }}" x-data="{ rows: [''] }" class="space-y-2">
+                        <form method="POST" action="{{ route('admin.tours.cost-details.store', $tour) }}" x-data="{ rows: [{ en: '', ko: '' }] }" class="space-y-2">
                             @csrf
                             <input type="hidden" name="type" value="{{ $type }}">
                             <template x-for="(row, i) in rows" :key="i">
                                 <div class="flex gap-2">
-                                    <input type="text" :name="`detail_text[${i}]`" x-model="rows[i]" placeholder="Add item..."
+                                    <input type="text" :name="`detail_text[${i}][en]`" x-model="row.en" placeholder="Add item... (English)"
+                                           class="flex-1 rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
+                                    <input type="text" :name="`detail_text[${i}][ko]`" x-model="row.ko" placeholder="한국어 (optional)"
                                            class="flex-1 rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
                                     <button type="button" @click="rows.splice(i, 1)" x-show="rows.length > 1"
                                             class="text-red-500 hover:text-red-700 px-2">&times;</button>
                                 </div>
                             </template>
                             <div class="flex items-center gap-3">
-                                <button type="button" @click="rows.push('')" class="text-sm text-primary hover:underline">+ Add row</button>
+                                <button type="button" @click="rows.push({ en: '', ko: '' })" class="text-sm text-primary hover:underline">+ Add row</button>
                                 <x-ui.button size="sm">Save</x-ui.button>
                             </div>
                         </form>
@@ -176,7 +185,8 @@
             <form method="POST" action="{{ route('admin.tours.media.store', $tour) }}" class="flex flex-wrap items-center gap-2">
                 @csrf
                 <input type="url" name="video_url" placeholder="Video URL (YouTube, Vimeo, ...)" class="flex-1 min-w-48 rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
-                <input type="text" name="caption" placeholder="Caption (optional)" class="rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
+                <input type="text" name="caption[en]" placeholder="Caption (English, optional)" class="rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
+                <input type="text" name="caption[ko]" placeholder="캡션 (optional)" class="rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
                 <x-ui.button size="sm" variant="secondary">Add Video</x-ui.button>
             </form>
         </x-ui.card>
@@ -198,22 +208,26 @@
                     <p class="text-sm text-gray-500">No FAQs yet.</p>
                 @endforelse
             </ul>
-            <form method="POST" action="{{ route('admin.tours.faqs.store', $tour) }}" x-data="{ rows: [{ question: '', answer: '' }] }" class="space-y-3">
+            <form method="POST" action="{{ route('admin.tours.faqs.store', $tour) }}" x-data="{ rows: [{ question_en: '', question_ko: '', answer_en: '', answer_ko: '' }] }" class="space-y-3">
                 @csrf
                 <template x-for="(row, i) in rows" :key="i">
                     <div class="border border-gray-100 rounded-md p-3 space-y-2">
                         <div class="flex items-start gap-2">
-                            <input type="text" :name="`question[${i}]`" x-model="row.question" placeholder="Question"
+                            <input type="text" :name="`question[${i}][en]`" x-model="row.question_en" placeholder="Question (English)"
+                                   class="flex-1 rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
+                            <input type="text" :name="`question[${i}][ko]`" x-model="row.question_ko" placeholder="질문 (optional)"
                                    class="flex-1 rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary">
                             <button type="button" @click="rows.splice(i, 1)" x-show="rows.length > 1"
                                     class="text-red-500 hover:text-red-700 text-sm shrink-0">&times; Remove</button>
                         </div>
-                        <textarea :name="`answer[${i}]`" x-model="row.answer" placeholder="Answer" rows="2"
+                        <textarea :name="`answer[${i}][en]`" x-model="row.answer_en" placeholder="Answer (English)" rows="2"
+                                  class="w-full rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary"></textarea>
+                        <textarea :name="`answer[${i}][ko]`" x-model="row.answer_ko" placeholder="답변 (optional)" rows="2"
                                   class="w-full rounded-md border-gray-300 text-sm focus:border-primary focus:ring-primary"></textarea>
                     </div>
                 </template>
                 <div class="flex items-center gap-3">
-                    <button type="button" @click="rows.push({ question: '', answer: '' })" class="text-sm text-primary hover:underline">+ Add another FAQ</button>
+                    <button type="button" @click="rows.push({ question_en: '', question_ko: '', answer_en: '', answer_ko: '' })" class="text-sm text-primary hover:underline">+ Add another FAQ</button>
                     <x-ui.button size="sm">Save FAQs</x-ui.button>
                 </div>
             </form>

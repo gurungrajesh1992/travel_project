@@ -1,10 +1,10 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
     <x-ui.select label="Parent" name="parent_id" :options="$parentOptions" :selected="$destination->parent_id ?? null" placeholder="None (top-level)" class="sm:col-span-2" />
 
-    <x-ui.input label="Name" name="name" :value="$destination->name ?? ''" required class="sm:col-span-2" />
+    <x-ui.input label="Name" name="name" translatable :value="$destination?->getTranslations('name') ?? []" required class="sm:col-span-2" />
     <x-ui.input label="Slug (optional)" name="slug" :value="$destination->slug ?? ''" hint="Leave blank to auto-generate from name." class="sm:col-span-2" />
 
-    <x-ui.textarea label="Description" name="description" :value="$destination->description ?? ''" class="sm:col-span-2" />
+    <x-ui.textarea label="Description" name="description" translatable :value="$destination?->getTranslations('description') ?? []" class="sm:col-span-2" />
 
     <div class="sm:col-span-2">
         <x-input-label for="thumbnail" value="Thumbnail" />

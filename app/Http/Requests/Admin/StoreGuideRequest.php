@@ -16,7 +16,9 @@ class StoreGuideRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'slug' => ['nullable', 'string', 'max:150', 'unique:guides,slug'],
-            'bio' => ['nullable', 'string'],
+            'bio' => ['nullable', 'array'],
+            'bio.en' => ['nullable', 'string'],
+            'bio.ko' => ['nullable', 'string'],
             'languages' => ['nullable', 'string', 'max:255'],
             'experience_years' => ['nullable', 'integer', 'min:0', 'max:80'],
             'phone' => ['nullable', 'string', 'max:30'],

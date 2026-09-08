@@ -19,17 +19,17 @@
                             </div>
                         @endif
                     @else
-                        <div class="h-full w-full flex items-center justify-center text-gray-400">No image</div>
+                        <div class="h-full w-full flex items-center justify-center text-gray-400">{{ __('No image') }}</div>
                     @endif
                 </div>
 
                 <p class="mt-6 text-xs font-medium text-primary uppercase tracking-wide">
-                    {{ $vehicle->vehicleType?->name ?? 'Vehicle' }} @if ($vehicle->destination) &middot; {{ $vehicle->destination->name }} @endif
+                    {{ $vehicle->vehicleType?->name ?? __('Vehicle') }} @if ($vehicle->destination) &middot; {{ $vehicle->destination->name }} @endif
                 </p>
                 <h1 class="mt-1 text-2xl font-bold text-gray-900">{{ $vehicle->name }}</h1>
 
                 <div class="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
-                    <span>{{ $vehicle->capacity }} seats</span>
+                    <span>{{ $vehicle->capacity }} {{ __('seats') }}</span>
                     @if ($vehicle->transmission)
                         <span>&middot; {{ $vehicle->transmission }}</span>
                     @endif
@@ -46,7 +46,7 @@
 
             <div>
                 <div class="sticky top-24 bg-white rounded-lg border border-gray-200 shadow-sm p-5">
-                    <p class="text-2xl font-bold text-gray-900">${{ number_format($vehicle->price_per_day, 2) }} <span class="text-sm font-normal text-gray-500">/ day</span></p>
+                    <p class="text-2xl font-bold text-gray-900">${{ number_format($vehicle->price_per_day, 2) }} <span class="text-sm font-normal text-gray-500">/ {{ __('day') }}</span></p>
 
                     @if (session('status'))
                         <x-ui.alert type="success" class="mt-4">{{ session('status') }}</x-ui.alert>
@@ -78,7 +78,7 @@
 
         @if ($relatedVehicles->isNotEmpty())
             <div class="mt-16">
-                <h2 class="text-xl font-semibold text-gray-900 mb-6">Similar Vehicles</h2>
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">{{ __('Similar Vehicles') }}</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     @foreach ($relatedVehicles as $related)
                         <x-website.vehicle-card :vehicle="$related" />
@@ -88,7 +88,7 @@
         @endif
 
         <div class="mt-10">
-            <a href="{{ route('vehicles.index') }}" class="text-sm text-primary hover:underline">&larr; Back to all vehicles</a>
+            <a href="{{ route('vehicles.index') }}" class="text-sm text-primary hover:underline">&larr; {{ __('Back to all vehicles') }}</a>
         </div>
     </div>
 </x-website-layout>

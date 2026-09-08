@@ -1,5 +1,5 @@
-<x-customer-layout title="Vehicle Booking {{ $booking->booking_ref }}">
-    <x-slot name="header">Vehicle Booking {{ $booking->booking_ref }}</x-slot>
+<x-customer-layout :title="__('Vehicle Booking :ref', ['ref' => $booking->booking_ref])">
+    <x-slot name="header">{{ __('Vehicle Booking :ref', ['ref' => $booking->booking_ref]) }}</x-slot>
 
     <div class="space-y-6">
         <x-ui.card title="Vehicle">
@@ -11,10 +11,10 @@
 
         <x-ui.card title="Pricing">
             <dl class="grid grid-cols-2 gap-y-2 text-sm">
-                <dt class="text-gray-500">Passengers</dt>
+                <dt class="text-gray-500">{{ __('Passengers') }}</dt>
                 <dd class="text-gray-900">{{ $booking->num_passengers }}</dd>
 
-                <dt class="text-gray-500">Total</dt>
+                <dt class="text-gray-500">{{ __('Total') }}</dt>
                 <dd class="text-gray-900 font-semibold">{{ number_format($booking->total_amount, 2) }}</dd>
             </dl>
         </x-ui.card>
@@ -26,7 +26,7 @@
             </div>
 
             @if ($booking->cancellation_reason)
-                <p class="mt-3 text-sm text-gray-600">Cancellation reason: {{ $booking->cancellation_reason }}</p>
+                <p class="mt-3 text-sm text-gray-600">{{ __('Cancellation reason: :reason', ['reason' => $booking->cancellation_reason]) }}</p>
             @endif
         </x-ui.card>
 
@@ -34,10 +34,10 @@
             @forelse ($booking->payments as $payment)
                 <div class="flex justify-between text-sm py-1">
                     <span>{{ $payment->payment_method }} &mdash; {{ $payment->created_at?->format('M j, Y') }}</span>
-                    <span class="font-medium">{{ number_format($payment->amount, 2) }} ({{ $payment->status }})</span>
+                    <span class="font-medium">{{ number_format($payment->amount, 2) }} ({{ __(ucfirst($payment->status)) }})</span>
                 </div>
             @empty
-                <p class="text-sm text-gray-500">No payments recorded yet.</p>
+                <p class="text-sm text-gray-500">{{ __('No payments recorded yet.') }}</p>
             @endforelse
         </x-ui.card>
     </div>

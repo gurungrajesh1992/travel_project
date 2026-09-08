@@ -1,10 +1,10 @@
-<x-customer-layout title="My Account">
-    <x-slot name="header">Welcome back, {{ auth()->user()->name }}</x-slot>
+<x-customer-layout :title="__('My Account')">
+    <x-slot name="header">{{ __('Welcome back, :name', ['name' => auth()->user()->name]) }}</x-slot>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <x-ui.stat-card label="Total Bookings" :value="$bookingCount" />
         <x-ui.stat-card label="Wishlist Items" :value="$wishlistCount" />
-        <x-ui.stat-card label="Upcoming Trip" :value="$upcomingBooking?->tour?->title ?? 'None yet'" />
+        <x-ui.stat-card label="Upcoming Trip" :value="$upcomingBooking?->tour?->title ?? __('None yet')" />
     </div>
 
     <x-ui.card title="Quick Links">

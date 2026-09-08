@@ -5,10 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Translatable\HasTranslations;
 
 class TourItinerary extends Model
 {
+    use HasTranslations;
+
     public $timestamps = false;
+
+    public array $translatable = ['area', 'detail_itinerary'];
 
     protected $fillable = [
         'tour_id', 'destination_id', 'day_number', 'area', 'detail_itinerary',

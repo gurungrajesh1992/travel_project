@@ -18,7 +18,7 @@
         <x-ui.input label="Video URL" name="video_url" :value="$galleryItem->video_url ?? ''" />
     </div>
 
-    <x-ui.input label="Caption" name="caption" :value="$galleryItem->caption ?? ''" class="sm:col-span-2" />
+    <x-ui.input label="Caption" name="caption" translatable :value="$galleryItem?->getTranslations('caption') ?? []" class="sm:col-span-2" />
     <x-ui.input label="Sort Order" name="sort_order" type="number" :value="$galleryItem->sort_order ?? 0" />
 
     <div>

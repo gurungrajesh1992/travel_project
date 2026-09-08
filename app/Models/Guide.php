@@ -4,9 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Translatable\HasTranslations;
 
 class Guide extends Model
 {
+    use HasTranslations;
+
+    public array $translatable = ['bio'];
+
     protected $fillable = [
         'name', 'slug', 'photo', 'bio', 'languages', 'experience_years',
         'phone', 'email', 'status', 'sort_order',

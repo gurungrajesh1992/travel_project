@@ -38,7 +38,7 @@
                     ] as $item)
                         <a href="{{ route($item['route']) }}"
                            class="shrink-0 lg:shrink block px-4 py-3 text-sm font-medium border-b-4 lg:border-b-0 lg:border-l-4 {{ request()->routeIs($item['route']) ? 'border-primary text-primary bg-primary/5' : 'border-transparent text-gray-600 hover:bg-gray-50' }}">
-                            {{ $item['label'] }}
+                            {{ __($item['label']) }}
                         </a>
                     @endforeach
                 </div>
@@ -51,7 +51,7 @@
             @endif
 
             @isset($header)
-                <h1 class="text-xl font-semibold text-gray-900 mb-6">{{ $header }}</h1>
+                <h1 class="text-xl font-semibold text-gray-900 mb-6">{!! __((string) $header) !!}</h1>
             @endisset
 
             {{ $slot }}

@@ -2,7 +2,7 @@
     <x-ui.input label="Name" name="name" :value="$guide->name ?? ''" required class="sm:col-span-2" />
     <x-ui.input label="Slug (optional)" name="slug" :value="$guide->slug ?? ''" hint="Leave blank to auto-generate from name." class="sm:col-span-2" />
 
-    <x-ui.textarea label="Bio" name="bio" :value="$guide->bio ?? ''" class="sm:col-span-2" />
+    <x-ui.textarea label="Bio" name="bio" translatable :value="$guide?->getTranslations('bio') ?? []" class="sm:col-span-2" />
 
     <x-ui.input label="Languages" name="languages" :value="$guide->languages ?? ''" hint="Comma-separated, e.g. English, Nepali, Hindi" />
     <x-ui.input label="Experience (years)" name="experience_years" type="number" min="0" :value="$guide->experience_years ?? ''" />

@@ -8,7 +8,7 @@
         <x-ui.card title="Branding" subtitle="Shown in the website navigation and footer." collapsible>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <x-ui.input label="Company Name" name="name" :value="$company->name" required class="sm:col-span-2" />
-                <x-ui.textarea label="Short Detail" name="short_detail" :value="$company->short_detail ?? ''"
+                <x-ui.textarea label="Short Detail" name="short_detail" translatable :value="$company->getTranslations('short_detail')"
                                hint="A one or two sentence description shown under the logo in the footer." class="sm:col-span-2" />
 
                 <div>
@@ -90,7 +90,7 @@
             <form method="POST" action="{{ route('admin.settings.company.banners.store') }}" class="space-y-2">
                 @csrf
                 <x-ui.input label="Add Banner Video (YouTube URL)" name="video_url" placeholder="https://www.youtube.com/watch?v=..." />
-                <x-ui.input label="Title (optional)" name="title" />
+                <x-ui.input label="Title (optional)" name="title" translatable />
                 <x-ui.button type="submit" variant="secondary">Add Video</x-ui.button>
             </form>
         </div>

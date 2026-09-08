@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 /**
  * Homepage hero slider slide — either an uploaded image or a YouTube video
@@ -12,6 +13,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Banner extends Model
 {
+    use HasTranslations;
+
+    public array $translatable = ['title'];
+
     protected $fillable = [
         'title', 'media_type', 'file_path', 'video_url', 'sort_order', 'is_active',
     ];

@@ -7,17 +7,29 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Cache;
+use Spatie\Translatable\HasTranslations;
 
 class Category extends Model
 {
+    use HasTranslations;
+
+    public array $translatable = ['name', 'description'];
+
     protected $fillable = [
         'parent_id', 'name', 'slug', 'description', 'image', 'icon', 'sort_order', 'status',
     ];
 
     protected static function booted(): void
     {
-        static::saved(fn () => Cache::forget('nav.destinations'));
-        static::deleted(fn () => Cache::forget('nav.destinations'));
+        static::saved(fn () => static::forgetNavCache());
+        static::deleted(fn () => static::forgetNavCache());
+    }
+
+    protected static function forgetNavCache(): void
+    {
+        foreach (\App\Http\Middleware\SetLocale::SUPPORTED as $locale) {
+            Cache::forget('nav.destinations.' . $locale);
+        }
     }
 
     protected function casts(): array

@@ -6,7 +6,7 @@
     <div class="mt-6 flex flex-wrap gap-2">
         <a href="{{ route('destinations.show', $destination) }}"
            class="px-3 py-1.5 rounded-full text-sm {{ ! ($activeCategorySlug ?? null) ? 'bg-primary text-primary-content' : 'bg-gray-100 text-gray-700 hover:bg-primary hover:text-primary-content' }}">
-            All
+            {{ __('All') }}
         </a>
         @foreach ($categories as $category)
             <a href="{{ route('destinations.category', [$destination, $category['slug']]) }}"

@@ -1,27 +1,27 @@
-<x-website-layout title="Vehicle Booking Confirmation">
+<x-website-layout :title="__('Vehicle Booking Confirmation')">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <x-ui.alert type="success" dismissible :auto-dismiss="5">
-            Booking submitted! Your reference is <strong>{{ $booking->booking_ref }}</strong>. Save this to check your booking status.
+            {!! __('Booking submitted! Your reference is :ref. Save this to check your booking status.', ['ref' => '<strong>'.e($booking->booking_ref).'</strong>']) !!}
         </x-ui.alert>
 
         <x-ui.card title="Booking Summary">
             <dl class="grid grid-cols-2 gap-y-3 text-sm">
-                <dt class="text-gray-500">Vehicle</dt>
+                <dt class="text-gray-500">{{ __('Vehicle') }}</dt>
                 <dd class="text-gray-900">{{ $booking->vehicle->name }}</dd>
 
-                <dt class="text-gray-500">Dates</dt>
+                <dt class="text-gray-500">{{ __('Dates') }}</dt>
                 <dd class="text-gray-900">{{ $booking->pickup_date->format('M j, Y') }} &ndash; {{ $booking->return_date->format('M j, Y') }}</dd>
 
-                <dt class="text-gray-500">Passengers</dt>
+                <dt class="text-gray-500">{{ __('Passengers') }}</dt>
                 <dd class="text-gray-900">{{ $booking->num_passengers }}</dd>
 
-                <dt class="text-gray-500">Total</dt>
+                <dt class="text-gray-500">{{ __('Total') }}</dt>
                 <dd class="text-gray-900 font-semibold">${{ number_format($booking->total_amount, 2) }}</dd>
 
-                <dt class="text-gray-500">Status</dt>
+                <dt class="text-gray-500">{{ __('Status') }}</dt>
                 <dd><x-ui.badge color="primary">{{ ucfirst($booking->booking_status) }}</x-ui.badge></dd>
 
-                <dt class="text-gray-500">Payment</dt>
+                <dt class="text-gray-500">{{ __('Payment') }}</dt>
                 <dd><x-ui.badge :color="$booking->payment_status === 'paid' ? 'green' : 'yellow'">{{ ucfirst($booking->payment_status) }}</x-ui.badge></dd>
             </dl>
         </x-ui.card>
@@ -31,7 +31,7 @@
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <x-ui.input label="Amount Paid" name="amount" type="number" step="0.01" required />
-                    <x-ui.input label="Payment Method" name="payment_method" placeholder="Bank transfer, eSewa, ..." required />
+                    <x-ui.input label="Payment Method" name="payment_method" :placeholder="__('Bank transfer, eSewa, ...')" required />
                 </div>
                 <div>
                     <x-input-label for="receipt" value="Receipt (image or PDF)" />
@@ -43,7 +43,7 @@
 
             @if ($booking->payments->isNotEmpty())
                 <div class="mt-6 border-t border-gray-100 pt-4">
-                    <p class="text-sm font-medium text-gray-700 mb-2">Payments submitted</p>
+                    <p class="text-sm font-medium text-gray-700 mb-2">{{ __('Payments submitted') }}</p>
                     @foreach ($booking->payments as $payment)
                         <div class="flex justify-between text-sm py-1">
                             <span>{{ $payment->payment_method }} &mdash; {{ number_format($payment->amount, 2) }}</span>

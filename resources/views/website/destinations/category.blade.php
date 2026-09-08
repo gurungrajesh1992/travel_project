@@ -13,7 +13,7 @@
 
         <div class="mt-8">
             @if ($tours->isEmpty())
-                <x-ui.empty-state title="No tours yet" description="Check back soon for {{ $destination->name }} {{ $category->name }} tours." />
+                <x-ui.empty-state title="No tours yet" :description="__('Check back soon for :name tours.', ['name' => $destination->name.' '.$category->name])" />
             @else
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach ($tours as $tour)

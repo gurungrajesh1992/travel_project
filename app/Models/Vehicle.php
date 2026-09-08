@@ -5,9 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Translatable\HasTranslations;
 
 class Vehicle extends Model
 {
+    use HasTranslations;
+
+    public array $translatable = ['short_description', 'description'];
+
     protected $fillable = [
         'vendor_id', 'vehicle_type_id', 'destination_id',
         'name', 'slug', 'short_description', 'description', 'thumbnail',

@@ -1,6 +1,6 @@
-<x-website-layout title="Gallery">
+<x-website-layout :title="__('Gallery')">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-        <h1 class="text-2xl font-bold text-gray-900">Gallery</h1>
+        <h1 class="text-2xl font-bold text-gray-900">{{ __('Gallery') }}</h1>
 
         @forelse ($categories as $category)
             @if ($category->items->isNotEmpty())
@@ -12,7 +12,7 @@
                                 @if ($item->file_path)
                                     <img src="{{ \Illuminate\Support\Facades\Storage::url($item->file_path) }}" class="h-full w-full object-cover">
                                 @else
-                                    <div class="h-full w-full flex items-center justify-center text-gray-400 text-xs">{{ $item->caption ?? 'Image' }}</div>
+                                    <div class="h-full w-full flex items-center justify-center text-gray-400 text-xs">{{ $item->caption ?? __('Image') }}</div>
                                 @endif
                             </div>
                         @endforeach

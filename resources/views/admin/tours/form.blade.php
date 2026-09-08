@@ -8,10 +8,10 @@
 <div class="space-y-6">
     <x-ui.card title="Basic Information" collapsible>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <x-ui.input label="Title" name="title" :value="$tour->title ?? ''" required class="sm:col-span-2" />
+            <x-ui.input label="Title" name="title" translatable :value="$tour?->getTranslations('title') ?? []" required class="sm:col-span-2" />
             <x-ui.input label="Slug (optional)" name="slug" :value="$tour->slug ?? ''" hint="Leave blank to auto-generate." class="sm:col-span-2" />
-            <x-ui.input label="Short Description" name="short_description" :value="$tour->short_description ?? ''" class="sm:col-span-2" />
-            <x-ui.textarea label="Full Description" name="full_description" :value="$tour->full_description ?? ''" rows="6" class="sm:col-span-2" />
+            <x-ui.input label="Short Description" name="short_description" translatable :value="$tour?->getTranslations('short_description') ?? []" class="sm:col-span-2" />
+            <x-ui.textarea label="Full Description" name="full_description" translatable :value="$tour?->getTranslations('full_description') ?? []" rows="6" class="sm:col-span-2" />
         </div>
     </x-ui.card>
 
@@ -103,8 +103,8 @@
                 @endif
                 <x-input-error :messages="$errors->get('thumbnail')" class="mt-1" />
             </div>
-            <x-ui.input label="Meta Title" name="meta_title" :value="$tour->meta_title ?? ''" class="sm:col-span-2" />
-            <x-ui.textarea label="Meta Description" name="meta_description" :value="$tour->meta_description ?? ''" class="sm:col-span-2" />
+            <x-ui.input label="Meta Title" name="meta_title" translatable :value="$tour?->getTranslations('meta_title') ?? []" class="sm:col-span-2" />
+            <x-ui.textarea label="Meta Description" name="meta_description" translatable :value="$tour?->getTranslations('meta_description') ?? []" class="sm:col-span-2" />
         </div>
     </x-ui.card>
 

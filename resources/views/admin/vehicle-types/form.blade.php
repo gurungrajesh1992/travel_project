@@ -2,7 +2,7 @@
     <x-ui.input label="Name" name="name" :value="$vehicleType->name ?? ''" required class="sm:col-span-2" />
     <x-ui.input label="Slug (optional)" name="slug" :value="$vehicleType->slug ?? ''" hint="Leave blank to auto-generate from name." class="sm:col-span-2" />
 
-    <x-ui.textarea label="Description" name="description" :value="$vehicleType->description ?? ''" class="sm:col-span-2" />
+    <x-ui.textarea label="Description" name="description" translatable :value="$vehicleType?->getTranslations('description') ?? []" class="sm:col-span-2" />
 
     <x-ui.input label="Sort Order" name="sort_order" type="number" :value="$vehicleType->sort_order ?? 0" />
 

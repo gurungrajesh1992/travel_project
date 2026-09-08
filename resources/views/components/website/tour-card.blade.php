@@ -6,7 +6,7 @@
             @if ($tour->thumbnail)
                 <img src="{{ \Illuminate\Support\Facades\Storage::url($tour->thumbnail) }}" class="h-full w-full object-cover">
             @else
-                <div class="h-full w-full flex items-center justify-center text-gray-400 text-sm">No image</div>
+                <div class="h-full w-full flex items-center justify-center text-gray-400 text-sm">{{ __('No image') }}</div>
             @endif
 
             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300"></div>
@@ -16,7 +16,7 @@
                          px-6 py-2 text-sm font-semibold shadow-sm
                          opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 max-sm:opacity-100 max-sm:scale-100
                          transition-all duration-300">
-                Book Now
+                {{ __('Book Now') }}
             </span>
         </div>
         <div class="p-4">
@@ -24,8 +24,8 @@
                 {{ $tour->destinationsLabel() }} @if ($tour->categoriesLabel()) &middot; {{ $tour->categoriesLabel() }} @endif
             </p>
             <p class="mt-1 font-semibold text-gray-900">{{ $tour->title }}</p>
-            <p class="mt-1 text-sm text-gray-500">{{ $tour->duration_days }} days &middot; {{ $tour->difficulty?->name ?? 'Any level' }}</p>
-            <p class="mt-2 font-semibold text-gray-900">{{ $tour->currency }} {{ number_format($tour->base_price, 0) }} <span class="text-xs font-normal text-gray-500">/ person</span></p>
+            <p class="mt-1 text-sm text-gray-500">{{ $tour->duration_days }} {{ __('days') }} &middot; {{ $tour->difficulty?->name ?? __('Any level') }}</p>
+            <p class="mt-2 font-semibold text-gray-900">{{ $tour->currency }} {{ number_format($tour->base_price, 0) }} <span class="text-xs font-normal text-gray-500">/ {{ __('person') }}</span></p>
         </div>
     </a>
 </div>

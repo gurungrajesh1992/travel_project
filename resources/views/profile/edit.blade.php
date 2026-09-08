@@ -1,5 +1,5 @@
-<x-customer-layout title="Profile">
-    <x-slot name="header">Profile</x-slot>
+<x-customer-layout :title="__('Profile')">
+    <x-slot name="header">{{ __('Profile') }}</x-slot>
 
     <div class="space-y-6">
         <x-ui.card>

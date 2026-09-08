@@ -20,7 +20,7 @@ $classes = 'inline-flex items-center justify-center gap-2 rounded-md font-semibo
 @endphp
 
 @if ($as === 'a')
-    <a {{ $attributes->merge(['class' => $classes]) }}>{{ $slot }}</a>
+    <a {{ $attributes->merge(['class' => $classes]) }}>{!! __((string) $slot) !!}</a>
 @else
-    <button {{ $attributes->merge(['type' => $type, 'class' => $classes]) }}>{{ $slot }}</button>
+    <button {{ $attributes->merge(['type' => $type, 'class' => $classes]) }}>{!! __((string) $slot) !!}</button>
 @endif

@@ -15,7 +15,9 @@ class UpdateFaqCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'array'],
+            'name.en' => ['required', 'string', 'max:100'],
+            'name.ko' => ['nullable', 'string', 'max:100'],
             'slug' => ['nullable', 'string', 'max:100', Rule::unique('faq_categories', 'slug')->ignore($this->route('faq_category'))],
             'sort_order' => ['nullable', 'integer'],
         ];

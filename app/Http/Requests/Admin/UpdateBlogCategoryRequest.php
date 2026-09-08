@@ -15,7 +15,9 @@ class UpdateBlogCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'array'],
+            'name.en' => ['required', 'string', 'max:100'],
+            'name.ko' => ['nullable', 'string', 'max:100'],
             'slug' => ['nullable', 'string', 'max:100', Rule::unique('blog_categories', 'slug')->ignore($this->route('blog_category'))],
         ];
     }

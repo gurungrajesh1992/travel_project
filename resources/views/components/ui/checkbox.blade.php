@@ -10,6 +10,6 @@
         {{ $attributes->merge(['class' => 'rounded border-gray-300 text-primary shadow-sm focus:ring-primary']) }}
     />
     @if ($label)
-        <span class="text-sm text-gray-700">{{ $label }}</span>
+        <span class="text-sm text-gray-700">{{ __($label) }}</span>
     @endif
 </label>

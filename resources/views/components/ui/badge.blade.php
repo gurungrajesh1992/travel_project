@@ -12,5 +12,5 @@ $colors = [
 @endphp
 
 <span {{ $attributes->merge(['class' => 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium '.($colors[$color] ?? $colors['gray'])]) }}>
-    {{ $slot }}
+    {!! __((string) $slot) !!}
 </span>

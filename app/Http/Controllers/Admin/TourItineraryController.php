@@ -18,9 +18,11 @@ class TourItineraryController extends Controller
             'day_number' => ['required', 'array', 'min:1'],
             'day_number.*' => ['nullable', 'integer', 'min:1'],
             'area' => ['nullable', 'array'],
-            'area.*' => ['nullable', 'string', 'max:255'],
+            'area.*.en' => ['nullable', 'string', 'max:255'],
+            'area.*.ko' => ['nullable', 'string', 'max:255'],
             'detail_itinerary' => ['nullable', 'array'],
-            'detail_itinerary.*' => ['nullable', 'string'],
+            'detail_itinerary.*.en' => ['nullable', 'string'],
+            'detail_itinerary.*.ko' => ['nullable', 'string'],
             'transportation' => ['nullable', 'array'],
             'transportation.*' => ['nullable', 'string', 'max:100'],
             'time' => ['nullable', 'array'],
@@ -30,16 +32,16 @@ class TourItineraryController extends Controller
         $added = 0;
 
         foreach ($data['day_number'] as $i => $dayNumber) {
-            $area = $data['area'][$i] ?? null;
+            $area = $this->localizedRow($data['area'][$i] ?? []);
 
-            if (empty($dayNumber) || trim((string) $area) === '') {
+            if (empty($dayNumber) || ! $area) {
                 continue;
             }
 
             $tour->itineraries()->create([
                 'day_number' => $dayNumber,
                 'area' => $area,
-                'detail_itinerary' => $data['detail_itinerary'][$i] ?? null,
+                'detail_itinerary' => $this->localizedRow($data['detail_itinerary'][$i] ?? []),
                 'transportation' => $data['transportation'][$i] ?? null,
                 'time' => $data['time'][$i] ?? null,
             ]);
@@ -47,6 +49,28 @@ class TourItineraryController extends Controller
         }
 
         return back()->with('status', $added > 0 ? "{$added} itinerary day(s) added." : 'Nothing to add.');
+    }
+
+    /**
+     * Builds a {locale => text} map from a submitted ['en' => ..., 'ko' => ...]
+     * row, dropping blank locales so an empty Korean field falls back to
+     * English at read time instead of storing an empty translation. Returns
+     * null when English (the required locale) is blank.
+     *
+     * @param  array<string, string|null>  $row
+     * @return array<string, string>|null
+     */
+    private function localizedRow(array $row): ?array
+    {
+        $en = trim((string) ($row['en'] ?? ''));
+
+        if ($en === '') {
+            return null;
+        }
+
+        $ko = trim((string) ($row['ko'] ?? ''));
+
+        return $ko !== '' ? ['en' => $en, 'ko' => $ko] : ['en' => $en];
     }
 
     public function destroy(Tour $tour, TourItinerary $itinerary): RedirectResponse

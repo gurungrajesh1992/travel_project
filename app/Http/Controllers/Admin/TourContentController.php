@@ -26,17 +26,25 @@ class TourContentController extends Controller
     {
         $data = $request->validate([
             'highlight_text' => ['required', 'array', 'min:1'],
-            'highlight_text.*' => ['nullable', 'string', 'max:255'],
+            'highlight_text.*.en' => ['nullable', 'string', 'max:255'],
+            'highlight_text.*.ko' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $texts = array_values(array_filter($data['highlight_text'], fn ($text) => trim((string) $text) !== ''));
-
         $nextOrder = $tour->highlights()->count();
-        foreach ($texts as $i => $text) {
-            $tour->highlights()->create(['highlight_text' => $text, 'sort_order' => $nextOrder + $i]);
+        $added = 0;
+
+        foreach ($data['highlight_text'] as $row) {
+            $translations = $this->localizedRow($row);
+
+            if (! $translations) {
+                continue;
+            }
+
+            $tour->highlights()->create(['highlight_text' => $translations, 'sort_order' => $nextOrder + $added]);
+            $added++;
         }
 
-        return back()->with('status', count($texts) > 0 ? count($texts).' highlight(s) added.' : 'Nothing to add.');
+        return back()->with('status', $added > 0 ? "{$added} highlight(s) added." : 'Nothing to add.');
     }
 
     public function destroyHighlight(Tour $tour, TourHighlight $highlight): RedirectResponse
@@ -52,17 +60,25 @@ class TourContentController extends Controller
         $data = $request->validate([
             'type' => ['required', 'in:include,exclude'],
             'detail_text' => ['required', 'array', 'min:1'],
-            'detail_text.*' => ['nullable', 'string', 'max:255'],
+            'detail_text.*.en' => ['nullable', 'string', 'max:255'],
+            'detail_text.*.ko' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $texts = array_values(array_filter($data['detail_text'], fn ($text) => trim((string) $text) !== ''));
-
         $nextOrder = $tour->costDetails()->where('type', $data['type'])->count();
-        foreach ($texts as $i => $text) {
-            $tour->costDetails()->create(['type' => $data['type'], 'detail_text' => $text, 'sort_order' => $nextOrder + $i]);
+        $added = 0;
+
+        foreach ($data['detail_text'] as $row) {
+            $translations = $this->localizedRow($row);
+
+            if (! $translations) {
+                continue;
+            }
+
+            $tour->costDetails()->create(['type' => $data['type'], 'detail_text' => $translations, 'sort_order' => $nextOrder + $added]);
+            $added++;
         }
 
-        return back()->with('status', count($texts) > 0 ? count($texts).' item(s) added.' : 'Nothing to add.');
+        return back()->with('status', $added > 0 ? "{$added} item(s) added." : 'Nothing to add.');
     }
 
     public function destroyCostDetail(Tour $tour, TourCostDetail $costDetail): RedirectResponse
@@ -77,18 +93,21 @@ class TourContentController extends Controller
     {
         $data = $request->validate([
             'question' => ['required', 'array', 'min:1'],
-            'question.*' => ['nullable', 'string', 'max:255'],
+            'question.*.en' => ['nullable', 'string', 'max:255'],
+            'question.*.ko' => ['nullable', 'string', 'max:255'],
             'answer' => ['nullable', 'array'],
-            'answer.*' => ['nullable', 'string'],
+            'answer.*.en' => ['nullable', 'string'],
+            'answer.*.ko' => ['nullable', 'string'],
         ]);
 
         $nextOrder = $tour->faqs()->count();
         $added = 0;
 
-        foreach ($data['question'] as $i => $question) {
-            $answer = $data['answer'][$i] ?? null;
+        foreach ($data['question'] as $i => $questionRow) {
+            $question = $this->localizedRow($questionRow);
+            $answer = $this->localizedRow($data['answer'][$i] ?? []);
 
-            if (trim((string) $question) === '' || trim((string) $answer) === '') {
+            if (! $question || ! $answer) {
                 continue;
             }
 
@@ -105,5 +124,27 @@ class TourContentController extends Controller
         $faq->delete();
 
         return back()->with('status', 'FAQ removed.');
+    }
+
+    /**
+     * Builds a {locale => text} map from a submitted ['en' => ..., 'ko' => ...]
+     * row, dropping blank locales so an empty Korean field falls back to
+     * English at read time instead of storing an empty translation. Returns
+     * null when English (the required locale) is blank.
+     *
+     * @param  array<string, string|null>  $row
+     * @return array<string, string>|null
+     */
+    private function localizedRow(array $row): ?array
+    {
+        $en = trim((string) ($row['en'] ?? ''));
+
+        if ($en === '') {
+            return null;
+        }
+
+        $ko = trim((string) ($row['ko'] ?? ''));
+
+        return $ko !== '' ? ['en' => $en, 'ko' => $ko] : ['en' => $en];
     }
 }

@@ -14,12 +14,20 @@ class StorePageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'array'],
+            'title.en' => ['required', 'string', 'max:255'],
+            'title.ko' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:pages,slug'],
-            'content' => ['nullable', 'string'],
+            'content' => ['nullable', 'array'],
+            'content.en' => ['nullable', 'string'],
+            'content.ko' => ['nullable', 'string'],
             'featured_image' => ['nullable', 'image', 'max:4096'],
-            'meta_title' => ['nullable', 'string', 'max:255'],
-            'meta_description' => ['nullable', 'string', 'max:500'],
+            'meta_title' => ['nullable', 'array'],
+            'meta_title.en' => ['nullable', 'string', 'max:255'],
+            'meta_title.ko' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'array'],
+            'meta_description.en' => ['nullable', 'string', 'max:500'],
+            'meta_description.ko' => ['nullable', 'string', 'max:500'],
             'status' => ['required', 'in:draft,published'],
         ];
     }

@@ -14,8 +14,12 @@ class StoreDifficultyLevelRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:150'],
-            'description' => ['nullable', 'string'],
+            'name' => ['required', 'array'],
+            'name.en' => ['required', 'string', 'max:150'],
+            'name.ko' => ['nullable', 'string', 'max:150'],
+            'description' => ['nullable', 'array'],
+            'description.en' => ['nullable', 'string'],
+            'description.ko' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer'],
         ];
     }

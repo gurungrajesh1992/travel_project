@@ -7,7 +7,7 @@
 @if ($whatsappNumber || $kakaoUrl)
     <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
         @if ($kakaoUrl)
-            <a href="{{ $kakaoUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on KakaoTalk" title="KakaoTalk"
+            <a href="{{ $kakaoUrl }}" target="_blank" rel="noopener noreferrer" aria-label="{{ __('Chat with us on KakaoTalk') }}" title="KakaoTalk"
                class="h-14 w-14 rounded-full shadow-lg flex items-center justify-center transition hover:scale-105"
                style="background-color:#FEE500;">
                 <svg viewBox="0 0 24 24" class="h-7 w-7" fill="#3C1E1E" aria-hidden="true">
@@ -17,7 +17,7 @@
         @endif
 
         @if ($whatsappNumber)
-            <a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="WhatsApp"
+            <a href="https://wa.me/{{ $whatsappNumber }}" target="_blank" rel="noopener noreferrer" aria-label="{{ __('Chat with us on WhatsApp') }}" title="WhatsApp"
                class="h-14 w-14 rounded-full shadow-lg flex items-center justify-center transition hover:scale-105"
                style="background-color:#25D366;">
                 <svg viewBox="0 0 448 512" class="h-7 w-7" fill="#ffffff" aria-hidden="true">

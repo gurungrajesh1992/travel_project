@@ -1,11 +1,11 @@
-<x-customer-layout title="Inquiries">
-    <x-slot name="header">My Inquiries</x-slot>
+<x-customer-layout :title="__('Inquiries')">
+    <x-slot name="header">{{ __('My Inquiries') }}</x-slot>
 
     <x-ui.card>
         @if ($inquiries->isEmpty())
             <x-ui.empty-state title="No inquiries yet" description="Questions you send about a tour will show up here." />
         @else
-            <x-ui.data-table :headers="['Date', 'Tour', 'Subject', 'Status']">
+            <x-ui.data-table :headers="[__('Date'), __('Tour'), __('Subject'), __('Status')]">
                 @foreach ($inquiries as $inquiry)
                     <tr>
                         <td class="px-4 py-3">{{ $inquiry->created_at?->format('M j, Y') }}</td>

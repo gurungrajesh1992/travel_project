@@ -33,7 +33,9 @@ class BannerController extends Controller
 
         $data = $request->validate([
             'video_url' => ['required', 'url'],
-            'title' => ['nullable', 'string', 'max:255'],
+            'title' => ['nullable', 'array'],
+            'title.en' => ['nullable', 'string', 'max:255'],
+            'title.ko' => ['nullable', 'string', 'max:255'],
         ]);
 
         Banner::create([

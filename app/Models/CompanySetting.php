@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 /**
  * Singleton-style settings row for company/brand info (logo, name, short
@@ -17,7 +18,11 @@ use Illuminate\Database\Eloquent\Model;
  */
 class CompanySetting extends Model
 {
+    use HasTranslations;
+
     protected $table = 'company_settings';
+
+    public array $translatable = ['short_detail'];
 
     protected $fillable = [
         'logo', 'favicon', 'name', 'short_detail', 'address', 'email', 'contact_number',

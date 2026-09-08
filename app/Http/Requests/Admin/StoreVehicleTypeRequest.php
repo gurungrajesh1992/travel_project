@@ -16,7 +16,9 @@ class StoreVehicleTypeRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:100'],
             'slug' => ['nullable', 'string', 'max:100', 'unique:vehicle_types,slug'],
-            'description' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'array'],
+            'description.en' => ['nullable', 'string', 'max:255'],
+            'description.ko' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer'],
             'status' => ['required', 'boolean'],
         ];

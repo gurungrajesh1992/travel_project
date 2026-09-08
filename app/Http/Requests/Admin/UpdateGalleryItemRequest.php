@@ -19,7 +19,9 @@ class UpdateGalleryItemRequest extends FormRequest
             'media_type' => ['required', 'in:image,video'],
             'file' => ['nullable', 'image', 'max:4096'],
             'video_url' => ['required_if:media_type,video', 'nullable', 'url'],
-            'caption' => ['nullable', 'string', 'max:255'],
+            'caption' => ['nullable', 'array'],
+            'caption.en' => ['nullable', 'string', 'max:255'],
+            'caption.ko' => ['nullable', 'string', 'max:255'],
             'is_featured' => ['required', 'boolean'],
             'sort_order' => ['nullable', 'integer'],
         ];

@@ -3,8 +3,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <x-ui.input label="Name" name="name" :value="$vehicle->name ?? ''" required class="sm:col-span-2" />
             <x-ui.input label="Slug (optional)" name="slug" :value="$vehicle->slug ?? ''" hint="Leave blank to auto-generate." class="sm:col-span-2" />
-            <x-ui.input label="Short Description" name="short_description" :value="$vehicle->short_description ?? ''" class="sm:col-span-2" />
-            <x-ui.textarea label="Description" name="description" :value="$vehicle->description ?? ''" rows="5" class="sm:col-span-2" />
+            <x-ui.input label="Short Description" name="short_description" translatable :value="$vehicle?->getTranslations('short_description') ?? []" class="sm:col-span-2" />
+            <x-ui.textarea label="Description" name="description" translatable :value="$vehicle?->getTranslations('description') ?? []" rows="5" class="sm:col-span-2" />
         </div>
     </x-ui.card>
 

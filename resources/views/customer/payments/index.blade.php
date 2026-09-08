@@ -1,11 +1,11 @@
-<x-customer-layout title="Payments">
-    <x-slot name="header">Payment History</x-slot>
+<x-customer-layout :title="__('Payments')">
+    <x-slot name="header">{{ __('Payment History') }}</x-slot>
 
     <x-ui.card>
         @if ($payments->isEmpty())
             <x-ui.empty-state title="No payments yet" description="Payments you make toward a booking will appear here." />
         @else
-            <x-ui.data-table :headers="['Date', 'Booking', 'Method', 'Amount', 'Status']">
+            <x-ui.data-table :headers="[__('Date'), __('Booking'), __('Method'), __('Amount'), __('Status')]">
                 @foreach ($payments as $payment)
                     <tr>
                         <td class="px-4 py-3">{{ $payment->created_at?->format('M j, Y') }}</td>

@@ -1,6 +1,6 @@
-<x-website-layout title="FAQ">
+<x-website-layout :title="__('FAQ')">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <h1 class="text-2xl font-bold text-gray-900 mb-8">Frequently Asked Questions</h1>
+        <h1 class="text-2xl font-bold text-gray-900 mb-8">{{ __('Frequently Asked Questions') }}</h1>
 
         <div class="space-y-8" x-data="{ open: null }">
             @forelse ($categories as $category)

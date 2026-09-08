@@ -34,7 +34,9 @@ class TourMediaController extends Controller
 
         $data = $request->validate([
             'video_url' => ['required', 'url'],
-            'caption' => ['nullable', 'string', 'max:255'],
+            'caption' => ['nullable', 'array'],
+            'caption.en' => ['nullable', 'string', 'max:255'],
+            'caption.ko' => ['nullable', 'string', 'max:255'],
         ]);
 
         $tour->media()->create([

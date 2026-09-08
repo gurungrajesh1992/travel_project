@@ -1,8 +1,8 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-    <x-ui.input label="Name" name="name" :value="$difficultyLevel->name ?? ''" required class="sm:col-span-2" />
+    <x-ui.input label="Name" name="name" translatable :value="$difficultyLevel?->getTranslations('name') ?? []" required class="sm:col-span-2" />
 
-    <x-ui.textarea label="Description" name="description" :value="$difficultyLevel->description ?? ''" class="sm:col-span-2" />
+    <x-ui.textarea label="Description" name="description" translatable :value="$difficultyLevel?->getTranslations('description') ?? []" class="sm:col-span-2" />
 
     <x-ui.input label="Sort Order" name="sort_order" type="number" :value="$difficultyLevel->sort_order ?? 0" />
 

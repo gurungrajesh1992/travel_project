@@ -22,10 +22,16 @@ class UpdateTourRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'array'],
+            'title.en' => ['required', 'string', 'max:255'],
+            'title.ko' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', Rule::unique('tours', 'slug')->ignore($this->route('tour'))],
-            'short_description' => ['nullable', 'string', 'max:500'],
-            'full_description' => ['nullable', 'string'],
+            'short_description' => ['nullable', 'array'],
+            'short_description.en' => ['nullable', 'string', 'max:500'],
+            'short_description.ko' => ['nullable', 'string', 'max:500'],
+            'full_description' => ['nullable', 'array'],
+            'full_description.en' => ['nullable', 'string'],
+            'full_description.ko' => ['nullable', 'string'],
 
             'destinations' => ['required', 'array', 'min:1'],
             'destinations.*' => ['exists:destinations,id'],
@@ -49,8 +55,12 @@ class UpdateTourRequest extends FormRequest
             'map_type' => ['nullable', 'in:point,route'],
             'map_data' => ['nullable', 'json'],
 
-            'meta_title' => ['nullable', 'string', 'max:255'],
-            'meta_description' => ['nullable', 'string', 'max:500'],
+            'meta_title' => ['nullable', 'array'],
+            'meta_title.en' => ['nullable', 'string', 'max:255'],
+            'meta_title.ko' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'array'],
+            'meta_description.en' => ['nullable', 'string', 'max:500'],
+            'meta_description.ko' => ['nullable', 'string', 'max:500'],
 
             'is_featured' => ['sometimes', 'boolean'],
             'booking_mode' => ['required', 'in:instant,inquiry,both'],

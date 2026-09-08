@@ -15,8 +15,12 @@ class StoreFaqRequest extends FormRequest
     {
         return [
             'faq_category_id' => ['nullable', 'exists:faq_categories,id'],
-            'question' => ['required', 'string', 'max:255'],
-            'answer' => ['required', 'string'],
+            'question' => ['required', 'array'],
+            'question.en' => ['required', 'string', 'max:255'],
+            'question.ko' => ['nullable', 'string', 'max:255'],
+            'answer' => ['required', 'array'],
+            'answer.en' => ['required', 'string'],
+            'answer.ko' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer'],
             'status' => ['required', 'boolean'],
         ];

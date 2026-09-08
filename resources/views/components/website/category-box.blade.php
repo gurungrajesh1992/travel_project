@@ -6,7 +6,7 @@
         @if ($category->image)
             <img src="{{ \Illuminate\Support\Facades\Storage::url($category->image) }}" alt="{{ $category->name }}" class="h-full w-full object-cover">
         @else
-            <div class="h-full w-full flex items-center justify-center text-gray-400 text-sm">No image</div>
+            <div class="h-full w-full flex items-center justify-center text-gray-400 text-sm">{{ __('No image') }}</div>
         @endif
     </div>
 
@@ -18,16 +18,16 @@
         @endif
 
         <div class="mt-3 flex items-center justify-between text-sm">
-            <span class="text-gray-500">{{ $category->tours_count }} {{ \Illuminate\Support\Str::plural('tour', $category->tours_count) }}</span>
+            <span class="text-gray-500">{{ $category->tours_count }} {{ trans_choice('tour|tours', $category->tours_count) }}</span>
 
             @if ($category->avg_rating)
-                <span class="text-amber-400 leading-none" title="{{ number_format($category->avg_rating, 1) }} average rating">
+                <span class="text-amber-400 leading-none" title="{{ __(':rating average rating', ['rating' => number_format($category->avg_rating, 1)]) }}">
                     @for ($i = 1; $i <= 5; $i++)
                         {{ $i <= round($category->avg_rating) ? '★' : '☆' }}
                     @endfor
                 </span>
             @else
-                <span class="text-xs text-gray-400">No ratings yet</span>
+                <span class="text-xs text-gray-400">{{ __('No ratings yet') }}</span>
             @endif
         </div>
     </div>

@@ -22,10 +22,10 @@
         >
             <div>
                 @if ($title)
-                    <h3 class="text-sm font-semibold text-gray-900">{{ $title }}</h3>
+                    <h3 class="text-sm font-semibold text-gray-900">{{ __($title) }}</h3>
                 @endif
                 @if ($subtitle)
-                    <p class="text-xs text-gray-500 mt-0.5">{{ $subtitle }}</p>
+                    <p class="text-xs text-gray-500 mt-0.5">{{ __($subtitle) }}</p>
                 @endif
             </div>
             <div class="flex items-center gap-3 shrink-0">

@@ -1,6 +1,6 @@
-<x-website-layout title="Blog">
+<x-website-layout :title="__('Blog')">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <h1 class="text-2xl font-bold text-gray-900 mb-8">Blog</h1>
+        <h1 class="text-2xl font-bold text-gray-900 mb-8">{{ __('Blog') }}</h1>
 
         @if ($posts->isEmpty())
             <x-ui.empty-state title="No posts yet" description="Check back soon." />

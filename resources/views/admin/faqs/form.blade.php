@@ -1,8 +1,8 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
     <x-ui.select label="Category" name="faq_category_id" :options="$categoryOptions" :selected="$faq->faq_category_id ?? null" placeholder="None" class="sm:col-span-2" />
 
-    <x-ui.input label="Question" name="question" :value="$faq->question ?? ''" required class="sm:col-span-2" />
-    <x-ui.textarea label="Answer" name="answer" :value="$faq->answer ?? ''" :rows="5" required class="sm:col-span-2" />
+    <x-ui.input label="Question" name="question" translatable :value="$faq?->getTranslations('question') ?? []" required class="sm:col-span-2" />
+    <x-ui.textarea label="Answer" name="answer" translatable :value="$faq?->getTranslations('answer') ?? []" :rows="5" required class="sm:col-span-2" />
 
     <x-ui.input label="Sort Order" name="sort_order" type="number" :value="$faq->sort_order ?? 0" />
 

@@ -14,6 +14,6 @@
             {!! $post->content !!}
         </div>
 
-        <a href="{{ route('blog.index') }}" class="inline-block mt-8 text-primary hover:underline">&larr; Back to Blog</a>
+        <a href="{{ route('blog.index') }}" class="inline-block mt-8 text-primary hover:underline">&larr; {{ __('Back to Blog') }}</a>
     </article>
 </x-website-layout>

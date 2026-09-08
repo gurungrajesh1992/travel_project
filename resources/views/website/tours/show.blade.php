@@ -15,7 +15,7 @@
         <p class="mt-2 text-gray-600 max-w-3xl">{{ $tour->short_description }}</p>
 
         @if ($avgRating)
-            <p class="mt-2 text-sm text-yellow-600">{{ str_repeat('★', round($avgRating)) }}{{ str_repeat('☆', 5 - round($avgRating)) }} {{ number_format($avgRating, 1) }} ({{ $tour->approvedReviews->count() }} reviews)</p>
+            <p class="mt-2 text-sm text-yellow-600">{{ str_repeat('★', round($avgRating)) }}{{ str_repeat('☆', 5 - round($avgRating)) }} {{ number_format($avgRating, 1) }} ({{ __(':count reviews', ['count' => $tour->approvedReviews->count()]) }})</p>
         @endif
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-8">
@@ -26,7 +26,7 @@
                         <img :src="mainImage" class="h-full w-full object-cover">
                     </template>
                     <template x-if="!mainImage">
-                        <div class="h-full w-full flex items-center justify-center text-gray-400">No image</div>
+                        <div class="h-full w-full flex items-center justify-center text-gray-400">{{ __('No image') }}</div>
                     </template>
                 </div>
                 @if ($tour->media->isNotEmpty())
@@ -48,7 +48,7 @@
                             <button @click="tab = '{{ $key }}'"
                                     :class="tab === '{{ $key }}' ? 'border-primary text-primary' : 'border-transparent text-gray-500'"
                                     class="pb-3 border-b-2 text-sm font-medium">
-                                {{ $label }}
+                                {{ __($label) }}
                             </button>
                         @endforeach
                     </nav>
@@ -58,7 +58,7 @@
                     <div x-show="tab === 'description'" x-cloak class="prose max-w-none">
                         <p>{{ $tour->full_description }}</p>
                         @if ($tour->highlights->isNotEmpty())
-                            <h3 class="font-semibold mt-4">Highlights</h3>
+                            <h3 class="font-semibold mt-4">{{ __('Highlights') }}</h3>
                             <ul>
                                 @foreach ($tour->highlights as $highlight)
                                     <li>{{ $highlight->highlight_text }}</li>
@@ -69,9 +69,9 @@
 
                     <div x-show="tab === 'availability'" x-cloak>
                         @if ($tour->departures->isEmpty())
-                            <p class="text-sm text-gray-500">No upcoming departures — contact us for custom dates.</p>
+                            <p class="text-sm text-gray-500">{{ __('No upcoming departures — contact us for custom dates.') }}</p>
                         @else
-                            <x-ui.data-table :headers="['Departure', 'Return', 'Seats left', 'Status']">
+                            <x-ui.data-table :headers="[__('Departure'), __('Return'), __('Seats left'), __('Status')]">
                                 @foreach ($tour->departures as $departure)
                                     <tr>
                                         <td class="px-4 py-3">{{ $departure->departure_date->format('M j, Y') }}</td>
@@ -86,12 +86,12 @@
 
                     <div x-show="tab === 'itinerary'" x-cloak>
                         @if ($tour->itineraries->isEmpty())
-                            <p class="text-sm text-gray-500">Itinerary coming soon.</p>
+                            <p class="text-sm text-gray-500">{{ __('Itinerary coming soon.') }}</p>
                         @else
-                            <x-ui.data-table :headers="['Day', 'Area', 'Transportation', 'Time', 'Detail Itinerary', 'Images']">
+                            <x-ui.data-table :headers="[__('Day'), __('Area'), __('Transportation'), __('Time'), __('Detail Itinerary'), __('Images')]">
                                 @foreach ($tour->itineraries as $itinerary)
                                     <tr>
-                                        <td class="px-4 py-3 font-semibold text-gray-900 whitespace-nowrap align-top">Day {{ $itinerary->day_number }}</td>
+                                        <td class="px-4 py-3 font-semibold text-gray-900 whitespace-nowrap align-top">{{ __('Day :number', ['number' => $itinerary->day_number]) }}</td>
                                         <td class="px-4 py-3 font-medium text-gray-900 align-top">{{ $itinerary->area }}</td>
                                         <td class="px-4 py-3 text-gray-600 whitespace-nowrap align-top">{{ $itinerary->transportation ?? '—' }}</td>
                                         <td class="px-4 py-3 text-gray-600 whitespace-nowrap align-top">{{ $itinerary->time ?? '—' }}</td>
@@ -136,28 +136,28 @@
                         @if ($tour->map_type && $tour->map_data)
                             <div data-tour-map="{{ json_encode($tour->map_data) }}" data-tour-map-type="{{ $tour->map_type }}" class="w-full h-80 rounded-lg border border-gray-200"></div>
                         @else
-                            <p class="text-sm text-gray-500">Map not available for this tour.</p>
+                            <p class="text-sm text-gray-500">{{ __('Map not available for this tour.') }}</p>
                         @endif
                     </div>
 
                     <div x-show="tab === 'includes'" x-cloak class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <p class="font-semibold text-gray-900 mb-2">Includes</p>
+                            <p class="font-semibold text-gray-900 mb-2">{{ __('Includes') }}</p>
                             <ul class="text-sm text-gray-600 space-y-1">
                                 @forelse ($tour->includes as $item)
                                     <li>✓ {{ $item->detail_text }}</li>
                                 @empty
-                                    <li class="text-gray-400">Not specified.</li>
+                                    <li class="text-gray-400">{{ __('Not specified.') }}</li>
                                 @endforelse
                             </ul>
                         </div>
                         <div>
-                            <p class="font-semibold text-gray-900 mb-2">Excludes</p>
+                            <p class="font-semibold text-gray-900 mb-2">{{ __('Excludes') }}</p>
                             <ul class="text-sm text-gray-600 space-y-1">
                                 @forelse ($tour->excludes as $item)
                                     <li>✕ {{ $item->detail_text }}</li>
                                 @empty
-                                    <li class="text-gray-400">Not specified.</li>
+                                    <li class="text-gray-400">{{ __('Not specified.') }}</li>
                                 @endforelse
                             </ul>
                         </div>
@@ -172,7 +172,7 @@
                                     <p class="text-sm text-gray-600 mt-1">{{ $review->review_text }}</p>
                                 </div>
                             @empty
-                                <p class="text-sm text-gray-500">No reviews yet — be the first!</p>
+                                <p class="text-sm text-gray-500">{{ __('No reviews yet — be the first!') }}</p>
                             @endforelse
                         </div>
 
@@ -183,7 +183,7 @@
                                     <x-ui.input label="Name" name="reviewer_name" required />
                                     <x-ui.input label="Country (optional)" name="reviewer_country" />
                                 </div>
-                                <x-ui.select label="Rating" name="rating" :options="[5 => '5 - Excellent', 4 => '4 - Good', 3 => '3 - Average', 2 => '2 - Poor', 1 => '1 - Terrible']" required />
+                                <x-ui.select label="Rating" name="rating" :options="[5 => __('5 - Excellent'), 4 => __('4 - Good'), 3 => __('3 - Average'), 2 => __('2 - Poor'), 1 => __('1 - Terrible')]" required />
                                 <x-ui.textarea label="Review" name="review_text" required />
                                 <x-ui.button type="submit">Submit Review</x-ui.button>
                             </form>
@@ -193,7 +193,7 @@
 
                 @if ($tour->faqs->isNotEmpty())
                     <div class="mt-8">
-                        <h3 class="font-semibold text-gray-900 mb-3">Frequently Asked Questions</h3>
+                        <h3 class="font-semibold text-gray-900 mb-3">{{ __('Frequently Asked Questions') }}</h3>
                         <div class="space-y-2" x-data="{ open: null }">
                             @foreach ($tour->faqs as $faq)
                                 <div class="border border-gray-200 rounded-md">
@@ -212,18 +212,18 @@
             <div>
                 <div class="sticky top-6 space-y-6">
                     <x-ui.card title="Book This Tour">
-                        <p class="text-2xl font-bold text-gray-900">{{ $tour->currency }} {{ number_format($tour->base_price, 0) }} <span class="text-sm font-normal text-gray-500">/ person</span></p>
+                        <p class="text-2xl font-bold text-gray-900">{{ $tour->currency }} {{ number_format($tour->base_price, 0) }} <span class="text-sm font-normal text-gray-500">/ {{ __('person') }}</span></p>
 
                         <form method="POST" action="{{ route('tours.book', $tour) }}" class="mt-4 space-y-3">
                             @csrf
                             <input type="hidden" name="booking_type" value="instant">
 
                             @if ($tour->departures->isNotEmpty())
-                                <x-ui.select name="departure_id" label="Departure Date" :options="$tour->departures->mapWithKeys(fn($d) => [$d->id => $d->departure_date->format('M j, Y').' ('.$d->remainingSeats().' seats left)'])" placeholder="Flexible / contact us" />
+                                <x-ui.select name="departure_id" label="Departure Date" :options="$tour->departures->mapWithKeys(fn($d) => [$d->id => $d->departure_date->format('M j, Y').' ('.__(':count seats left', ['count' => $d->remainingSeats()]).')'])" :placeholder="__('Flexible / contact us')" />
                             @endif
 
                             @if ($tour->pricingTiers->isNotEmpty())
-                                <x-ui.select name="pricing_tier_id" label="Pricing Tier" :options="$tour->pricingTiers->mapWithKeys(fn($t) => [$t->id => ucfirst($t->tier_type).' - '.$tour->currency.' '.number_format($t->price_per_person, 0).'/person'])" placeholder="Standard price" />
+                                <x-ui.select name="pricing_tier_id" label="Pricing Tier" :options="$tour->pricingTiers->mapWithKeys(fn($t) => [$t->id => __(ucfirst($t->tier_type)).' - '.$tour->currency.' '.number_format($t->price_per_person, 0).'/'.__('person')])" :placeholder="__('Standard price')" />
                             @endif
 
                             <div class="grid grid-cols-2 gap-3">
@@ -240,7 +240,7 @@
                             @if ($tour->guide)
                                 <label class="flex items-center gap-2 text-sm text-gray-700">
                                     <input type="checkbox" name="guide_id" value="{{ $tour->guide->id }}" class="rounded border-gray-300 text-primary focus:ring-primary">
-                                    Request guide:
+                                    {{ __('Request guide:') }}
                                     <a href="{{ route('guides.show', $tour->guide) }}" target="_blank" class="text-primary hover:underline" @click.stop>{{ $tour->guide->name }}</a>
                                 </label>
                             @endif
@@ -267,7 +267,7 @@
 
         @if ($relatedTours->isNotEmpty())
             <div class="mt-16">
-                <h2 class="text-xl font-semibold text-gray-900 mb-6">You Might Also Like</h2>
+                <h2 class="text-xl font-semibold text-gray-900 mb-6">{{ __('You Might Also Like') }}</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     @foreach ($relatedTours as $related)
                         <x-website.tour-card :tour="$related" />
