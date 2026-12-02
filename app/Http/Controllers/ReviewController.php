@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tour;
+use App\Services\Notifications\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {
+    public function __construct(private NotificationService $notifications) {}
+
     public function store(Request $request, Tour $tour): RedirectResponse
     {
         $data = $request->validate([
@@ -17,10 +20,18 @@ class ReviewController extends Controller
             'review_text' => ['required', 'string', 'max:2000'],
         ]);
 
-        $tour->reviews()->create($data + [
+        $review = $tour->reviews()->create($data + [
             'user_id' => $request->user()?->id,
             'created_at' => now(),
         ]);
+
+        $this->notifications->notify(
+            NotificationService::REVIEW,
+            sprintf('New %d-star review for %s', $data['rating'], $tour->title),
+            sprintf('%s: %s', $data['reviewer_name'], str($data['review_text'])->limit(120)),
+            route('admin.reviews.index'),
+            $review,
+        );
 
         return back()->with('status', 'Thanks for your review! It will appear once approved.');
     }

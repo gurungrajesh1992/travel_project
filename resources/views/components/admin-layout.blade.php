@@ -112,10 +112,7 @@
             </div>
 
             <div class="flex items-center gap-4">
-                <button class="relative text-gray-400 hover:text-gray-600" title="Notifications (module coming soon)">
-                    <span class="sr-only">Notifications</span>
-                    &#128276;
-                </button>
+                <x-admin-notification-bell />
 
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">

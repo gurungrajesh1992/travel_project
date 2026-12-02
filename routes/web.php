@@ -20,6 +20,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Must be served from the site root so the worker's scope covers the admin panel.
+Route::get('/firebase-messaging-sw.js', fn () => response()
+    ->view('firebase-messaging-sw')
+    ->header('Content-Type', 'application/javascript')
+    ->header('Cache-Control', 'no-cache'));
+
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->name('newsletter.subscribe');

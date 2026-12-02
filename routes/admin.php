@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\GalleryItemController;
 use App\Http\Controllers\Admin\GuideController;
 use App\Http\Controllers\Admin\InquiryController;
 use App\Http\Controllers\Admin\NewsletterController;
+use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -88,6 +89,14 @@ Route::middleware(['auth', 'role:admin|staff'])->group(function () {
         Route::patch('{review}/approve', [ReviewController::class, 'approve'])->name('approve');
         Route::patch('{review}/unapprove', [ReviewController::class, 'unapprove'])->name('unapprove');
         Route::delete('{review}', [ReviewController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('notifications')->name('notifications.')->group(function () {
+        Route::get('/', [NotificationController::class, 'index'])->name('index');
+        Route::get('unread-count', [NotificationController::class, 'unreadCount'])->name('unread-count');
+        Route::patch('read-all', [NotificationController::class, 'markAllRead'])->name('read-all');
+        Route::post('device-token', [NotificationController::class, 'storeDeviceToken'])->name('device-token');
+        Route::get('{notification}/open', [NotificationController::class, 'open'])->whereNumber('notification')->name('open');
     });
 
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');

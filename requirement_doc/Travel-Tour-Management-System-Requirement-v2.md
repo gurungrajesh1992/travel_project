@@ -243,3 +243,45 @@ Shown after customer login:
    Pages, Gallery, FAQ, Newsletter, etc.) so they're generated consistently
    rather than hand-built one at a time — see the project's `stubs/module/`
    and `php artisan module:make` command.
+
+
+   The notification module is built and tested, but the Telegram, WhatsApp and Firebase channels are still off because I need your credentials. The in-app bell already works. All 6 new tests pass. I haven't run the full suite (it timed out), and I haven't committed anything.
+
+What's built
+
+- Events: each of these notifies admin and staff:
+  - New booking: tours and vehicles.
+  - Inquiry: the contact form.
+  - Question: an inquiry submitted from a tour page.
+  - Cancellation: when an admin cancels a booking.
+  - Payment: a receipt upload, for tours and vehicles.
+  - Review: a new review.
+  - Upcoming trip: a daily 08:00 job reminds you 7 and 1 days before a departure. It only counts departures that have confirmed bookings, and sends each reminder once.
+- Bell icon: it shows an unread count that refreshes every 30 seconds. Clicking a notification opens the related record. There is a Notifications page with "mark all read".
+- Channels: each one is set by .env values listed in .env.example. A channel with missing credentials is skipped, so nothing breaks while you set them up one at a time. Sending goes through a queue with retries, so a slow Telegram or WhatsApp call never delays a booking.
+- Docker: I added queue and scheduler containers to docker-compose.yml and started them. I also ran the new migration, which adds a device_tokens table.
+- Bug fixed: the existing SiteNotification model didn't cast created_at, which crashed the list page. It's fixed.
+
+What I need from you
+
+1. Telegram (about 2 minutes, free, easiest to test first)
+1. In Telegram, message @BotFather and send /newbot. Pick a name and username, then copy the bot token.
+2. Open your new bot and send it any message. For a group, add the bot to the group and send a message there.
+3. Open https://api.telegram.org/bot<TOKEN>/getUpdates in a browser. Copy chat.id; group ids are negative.
+4. Send me the token and chat id, or put them in .env: NOTIFY_TELEGRAM_ENABLED=true, TELEGRAM_BOT_TOKEN=, TELEGRAM_CHAT_IDS=.
+
+2. WhatsApp (Meta's WhatsApp Business Cloud API, needs a Meta developer account)
+1. At developers.facebook.com, create an app of type Business, then add the WhatsApp product.
+2. Under WhatsApp → API Setup, copy the Phone number ID and a temporary access token. The temporary token expires after 24 hours. For production, create a System User permanent token.
+3. Add the admin number(s) as recipients and verify them. You can send to up to 5 numbers while on the free test number.
+4. Put the values in .env: WHATSAPP_ACCESS_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_RECIPIENTS=977981.... Messages sent outside a 24-hour chat window need an approved template with one {{1}} variable. Set it in WHATSAPP_TEMPLATE once Meta approves it.
+
+3. Firebase (browser push to admins' devices)
+1. At console.firebase.google.com, create a project.
+2. Go to Project settings → Service accounts → Generate new private key. Save the file as storage/app/firebase-service-account.json. It's git-ignored; don't send it to me or commit it.
+3. Go to Project settings → General → add a Web app. Copy its apiKey, authDomain, messagingSenderId and appId.
+4. Go to Cloud Messaging → Web configuration → Generate key pair, and copy the VAPID key.
+5. Fill in the FIREBASE_* values in .env and set NOTIFY_FIREBASE_ENABLED=true.
+6. Browsers only allow push on https or localhost, so test at http://localhost:8080. Admins will see a permission prompt the first time they open the panel.
+
+Tell me which channels you want first. I'd suggest Telegram, because I can send a live test message as soon as you give me the token and chat id. Send the values, or tell me when they're in .env, and I'll run the test.

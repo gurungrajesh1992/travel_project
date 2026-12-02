@@ -13,6 +13,32 @@ services:
     networks:
       - travel_tour
 
+  queue:
+    build:
+      context: ./docker/php
+    container_name: travel_tour_queue
+    restart: unless-stopped
+    command: php artisan queue:work --tries=3 --sleep=3 --max-time=3600
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mysql
+    networks:
+      - travel_tour
+
+  scheduler:
+    build:
+      context: ./docker/php
+    container_name: travel_tour_scheduler
+    restart: unless-stopped
+    command: php artisan schedule:work
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mysql
+    networks:
+      - travel_tour
+
   mysql:
     image: mysql:8.0
     container_name: travel_tour_mysql

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Guide;
 use App\Models\Payment;
+use App\Services\Notifications\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,6 +14,8 @@ use Illuminate\View\View;
 
 class BookingController extends Controller
 {
+    public function __construct(private NotificationService $notifications) {}
+
     public function index(Request $request): View
     {
         $bookings = Booking::query()
@@ -87,6 +90,16 @@ class BookingController extends Controller
                 'created_at' => now(),
             ]);
         });
+
+        if ($toStatus === 'cancelled') {
+            $this->notifications->notify(
+                NotificationService::CANCELLATION,
+                'Booking cancelled '.$booking->booking_ref,
+                sprintf('%s - "%s". Reason: %s', $booking->customerName(), $booking->tour?->title, $data['cancellation_reason']),
+                route('admin.bookings.show', $booking),
+                $booking,
+            );
+        }
 
         return back()->with('status', 'Booking marked as '.$toStatus.'.');
     }

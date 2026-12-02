@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\Coupon;
 use App\Models\Tour;
 use App\Models\TourPricingTier;
+use App\Services\Notifications\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,8 @@ use Illuminate\View\View;
 
 class BookingController extends Controller
 {
+    public function __construct(private NotificationService $notifications) {}
+
     public function store(Request $request, Tour $tour): RedirectResponse
     {
         $data = $request->validate([
@@ -99,6 +102,14 @@ class BookingController extends Controller
             return $booking;
         });
 
+        $this->notifications->notify(
+            NotificationService::NEW_BOOKING,
+            'New booking '.$booking->booking_ref,
+            sprintf('%s booked "%s" (%d adults, %d children) - total %s.', $booking->customerName(), $tour->title, $numAdults, $numChildren, number_format((float) $booking->total_amount, 2)),
+            route('admin.bookings.show', $booking),
+            $booking,
+        );
+
         $redirect = redirect()->route('bookings.confirmation', $booking)
             ->with('status', 'Booking submitted! Reference: '.$booking->booking_ref);
 
@@ -135,6 +146,14 @@ class BookingController extends Controller
         if ($booking->payment_status === 'unpaid') {
             $booking->update(['payment_status' => 'partial']);
         }
+
+        $this->notifications->notify(
+            NotificationService::PAYMENT,
+            'Payment receipt for '.$booking->booking_ref,
+            sprintf('%s uploaded a %s receipt of %s. Needs verification.', $booking->customerName(), $data['payment_method'], number_format((float) $data['amount'], 2)),
+            route('admin.bookings.show', $booking),
+            $booking,
+        );
 
         return back()->with('status', 'Payment receipt uploaded. Our team will verify it shortly.');
     }

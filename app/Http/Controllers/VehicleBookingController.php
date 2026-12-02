@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Vehicle;
 use App\Models\VehicleBooking;
+use App\Services\Notifications\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,6 +14,8 @@ use Illuminate\View\View;
 
 class VehicleBookingController extends Controller
 {
+    public function __construct(private NotificationService $notifications) {}
+
     public function store(Request $request, Vehicle $vehicle): RedirectResponse
     {
         $data = $request->validate([
@@ -59,6 +62,14 @@ class VehicleBookingController extends Controller
             return $booking;
         });
 
+        $this->notifications->notify(
+            NotificationService::NEW_BOOKING,
+            'New vehicle booking '.$booking->booking_ref,
+            sprintf('%s booked %s, %s to %s.', $booking->user?->name ?? $booking->guest_name ?? 'Guest', $vehicle->name, $data['pickup_date'], $data['return_date']),
+            route('admin.vehicle-bookings.show', $booking),
+            $booking,
+        );
+
         return redirect()->route('vehicle-bookings.confirmation', $booking)
             ->with('status', 'Vehicle booking submitted! Reference: '.$booking->booking_ref);
     }
@@ -89,6 +100,14 @@ class VehicleBookingController extends Controller
         if ($vehicleBooking->payment_status === 'unpaid') {
             $vehicleBooking->update(['payment_status' => 'partial']);
         }
+
+        $this->notifications->notify(
+            NotificationService::PAYMENT,
+            'Payment receipt for '.$vehicleBooking->booking_ref,
+            sprintf('A %s receipt of %s was uploaded. Needs verification.', $data['payment_method'], number_format((float) $data['amount'], 2)),
+            route('admin.vehicle-bookings.show', $vehicleBooking),
+            $vehicleBooking,
+        );
 
         return back()->with('status', 'Payment receipt uploaded. Our team will verify it shortly.');
     }

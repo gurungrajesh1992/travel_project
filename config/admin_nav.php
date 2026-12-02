@@ -41,6 +41,7 @@ return [
             ],
         ],
         ['label' => 'Calendar', 'route' => 'admin.calendar.index', 'permission' => 'manage bookings'],
+        ['label' => 'Notifications', 'route' => 'admin.notifications.index'],
     ],
     'Content' => [
         [

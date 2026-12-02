@@ -28,6 +28,7 @@ class SiteNotification extends Model
             'data' => 'array',
             'read_at' => 'datetime',
             'sent_at' => 'datetime',
+            'created_at' => 'datetime',
         ];
     }
 
